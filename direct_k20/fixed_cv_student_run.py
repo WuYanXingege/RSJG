@@ -2,6 +2,7 @@
 
 import argparse
 import fcntl
+from hashlib import sha256
 import os
 import signal
 import subprocess
@@ -40,6 +41,35 @@ def _sources():
     return {name: digest(SOURCE/name) for name in SOURCE_FILES}
 
 
+def _verify_sources(config):
+    repair = RUN/'CONTROLLER_RECOVERY.json'
+    expected = config['source_sha256']
+    if repair.exists():
+        recovery = read(repair)
+        require(recovery['config_sha256']==digest(RUN/'RUN_CONFIG.json'), 'initial configuration changed')
+        expected = recovery['source_sha256']
+    require(expected==_sources(), 'experiment sources changed')
+
+
+def _record_controller_recovery(config):
+    path = RUN/'CONTROLLER_RECOVERY.json'
+    if path.exists():
+        return
+    require("multiple values for keyword argument 'unix'" in (RUN/'controller.log').read_text()
+            and not any((RUN/fold/'training/checkpoints/last.pt').exists() for fold in SLOTS),
+            'controller startup recovery must precede training')
+    runner = 'direct_k20/fixed_cv_student_run.py'
+    original = config['source_sha256']
+    current = _sources()
+    diff = {name for name in original if original[name] != current[name]}
+    blob = subprocess.check_output(['git','show',f"{config['implementation_commit']}:{runner}"])
+    require(diff == {runner} and sha256(blob).hexdigest()==original[runner],
+            'controller startup recovery only permits the recorded runner repair')
+    immutable(path, dict(config_sha256=digest(RUN/'RUN_CONFIG.json'), source_sha256=current,
+                         repair_commit=subprocess.check_output(['git','rev-parse','HEAD'], text=True).strip(),
+                         reason='remove duplicated unix from worker status details', parameter_updates=0))
+
+
 def _train_cache(ref):
     cached = regroup.open_training_cache(ref)
     published = regroup.DOC / ref.fold / 'TRAIN_CACHE_RECEIPT.json'
@@ -59,12 +89,12 @@ def prepare():
         cache = _train_cache(refs[fold])
         fixed.update(j_drop=SLOTS[fold], focus=FOCUS[fold], main_baseline=MAIN_BASELINE[fold],
                      train_endpoint_cache=cache.identity, dev_path_cache=dev[fold].identity)
-    commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
     path = RUN/'RUN_CONFIG.json'
-    if path.exists():
-        commit = read(path)['implementation_commit']
+    old = read(path) if path.exists() else None
+    commit = old['implementation_commit'] if old else subprocess.check_output(
+        ['git', 'rev-parse', 'HEAD'], text=True).strip()
     config = dict(
-        base_commit=BASE, implementation_commit=commit, source_sha256=_sources(),
+        base_commit=BASE, implementation_commit=commit, source_sha256=old['source_sha256'] if old else _sources(),
         inputs=inputs, folds=list(SLOTS), training=RECIPE, K=20, frames=12, observed_frames=8, dt=.4,
         development_seed=2035, test_seeds=list(SEEDS), only_candidate_epoch=12, precision='FP32',
         ddim_steps=20, proposal_eta=0., complete_native_endpoints_computed=20, native_bridge_slots=20,
@@ -125,7 +155,7 @@ def _worker(fold, stage):
     from .fixed_cv_student import FixedCVStudent
 
     config, refs, dev = prepare()
-    require(config['source_sha256']==_sources(), 'experiment sources changed')
+    _verify_sources(config)
     device = torch.device('cuda:0')
     torch.set_num_threads(2)
     configure_cuda()
@@ -216,7 +246,7 @@ def _execute(fold, stage):
                                          pass_fds=(lock.fileno(),))
                 record = dict(pid=child.pid, fold=fold, stage=stage, gpu=gpu, command=command, unix=time.time())
                 write(RUN/'ACTIVE_CHILD.json', record)
-                status(RUN, 'FIXED_CV_STUDENT_WORKER_RUNNING', **record)
+                status(RUN, 'FIXED_CV_STUDENT_WORKER_RUNNING', **{k:v for k,v in record.items() if k!='unix'})
                 code = child.wait()
             if code == 0:
                 require(done.exists(), f'{fold} {stage} did not seal a completion receipt')
@@ -249,7 +279,8 @@ def _archive(tested):
                      RUN/'epoch0'/fold/'REPLAY.json'):
             if path.is_file():
                 write(folder/path.name, public_metadata(read(path)))
-    for name in ('RUN_CONFIG.json', 'START.json', 'WALL_TIME.json', 'ALL_TEST_FOLDS_SEALED.json'):
+    for name in ('RUN_CONFIG.json', 'START.json', 'WALL_TIME.json', 'ALL_TEST_FOLDS_SEALED.json',
+                 'CONTROLLER_RECOVERY.json'):
         if (RUN/name).is_file():
             write(DOC/name, public_metadata(read(RUN/name)))
     write(DOC/'ARTIFACT_SHA256.json', {str(path.relative_to(DOC)): digest(path)
@@ -275,6 +306,9 @@ def _run(args):
     from .interaction_train import record_r12_metrics
 
     config, refs, dev = prepare()
+    if args.recover_controller_status:
+        _record_controller_recovery(config)
+    _verify_sources(config)
     if args.prepare_only or (RUN/'DELIVERY.json').exists():
         return 0
     if not (RUN/'START.json').exists():
@@ -311,7 +345,7 @@ def _run(args):
         status(RUN, 'SCORING_FROZEN_TEST', fold=fold)
         score_fold(RUN, identity, ref, read_base)
     tested = list(test_identities)
-    require(_sources()==config['source_sha256'], 'source-bound experiment changed')
+    _verify_sources(config)
     write(RUN/'WALL_TIME.json', dict(seconds=time.time()-read(RUN/'START.json')['unix'], tested_folds=tested))
     status(RUN, 'ARCHIVING_RESULTS', tested_folds=tested)
     _archive(tested)
@@ -327,6 +361,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--worker', nargs=2, metavar=('FOLD','STAGE'))
     parser.add_argument('--prepare-only', action='store_true')
+    parser.add_argument('--recover-controller-status', action='store_true')
     args = parser.parse_args()
     if args.worker:
         fold, stage = args.worker
