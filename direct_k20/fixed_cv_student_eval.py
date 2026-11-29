@@ -17,7 +17,7 @@ from ebjd.metrics import MetricAccumulator, hard_metric_statistics
 from joint_flow_fourfold.report import csvwrite, read_csv
 from joint_flow_frozen_test.run import forbid_heldout_truth
 
-from .common import ASSETS, ATOL, DOC as DIRECT_DOC, METRICS, RTOL, SEEDS
+from .common import ASSETS, ATOL, DOC as DIRECT_DOC, METRICS, RTOL, SEEDS, SOURCE
 from .common import canonical_hash, digest, immutable, read, window_key, write
 from .fixed_k20_center import constant_velocity
 from .fixed_k20_eval import _array_sha, _group, _locked_dev_receipt
@@ -46,6 +46,8 @@ OLD_TEST_DOC = DIRECT_DOC.parent / 'fixed_k20_cv_followup_20261128'
 REPLAY_RTOL = REPLAY_ATOL = 1e-5
 TOL = 1e-6
 PROTOCOL = dict(K=20, frames=12, ddim_steps=20, eta=0., bridge_slots=20)
+REVIEW_SCOPE = 'exploratory_frozen_paired_review'
+HOTEL_AFTER_FAIL = 'hotel_exploratory_after_development_fail'
 
 
 def _path(run, purpose, fold):
@@ -210,7 +212,7 @@ def _check_weights(identity):
             'paired evaluation requires the fixed completed epoch 12 checkpoint')
 
 
-def _verified_dev(run, fold):
+def _verified_dev(run, fold, config_path=None):
     path = _path(run, DEV, fold)
     receipt = read(path / 'SCORE_RECEIPT.json')
     seal_path = path / 'PREDICTIONS_FROZEN.json'
@@ -218,7 +220,8 @@ def _verified_dev(run, fold):
             and receipt['decision'] == development_decision(fold, receipt['groups'])
             and receipt['prediction_seal_sha256'] == digest(seal_path)
             and receipt['first_truth_read_unix'] >= read(seal_path)['seal_unix']
-            and receipt['protocol']['config_sha256'] == digest(Path(run) / 'RUN_CONFIG.json')
+            and receipt['protocol']['config_sha256'] == digest(
+                config_path or Path(run) / 'RUN_CONFIG.json')
             and all(digest(path / name) == sha for name, sha in receipt['output_sha256'].items()),
             'development score or prediction seal changed')
     return path / 'SCORE_RECEIPT.json', receipt
@@ -226,20 +229,45 @@ def _verified_dev(run, fold):
 
 def _freeze_body(run, fold, identity):
     _check_weights(identity)
-    path, dev = _verified_dev(run, fold)
-    require(identity['fold'] == fold and identity['phase'] == 'test' and dev['decision']['passed'],
-            'heldout requires an independently passed development fold')
+    config_path = Path(run) / 'RUN_CONFIG.json'
+    config_sha = digest(config_path)
+    scope = identity.get('test_scope', REVIEW_SCOPE)
+    require(identity['fold'] == fold and identity['phase'] == 'test'
+            and identity['config_sha256'] == config_sha,
+            'test identity has a different fold, phase or frozen configuration')
+    fields = ('S0_sha256', 'S0_epoch', 'j_drop', 'final_checkpoint', 'final_sha256', 'final_epoch')
+    extra = {}
+    if scope == HOTEL_AFTER_FAIL:
+        require(fold == 'hotel', 'post-development exploratory authorization is HOTEL-only')
+        original_config = Path(run) / 'DEV_RUN_CONFIG.json'
+        path, dev = _verified_dev(run, fold, original_config)
+        config = read(config_path)
+        sources = config['source_sha256']
+        require(dev['decision']['passed'] is False and config['test_scope'] == HOTEL_AFTER_FAIL
+                and config['final_sha256'] == identity['final_sha256']
+                and config['development_score_sha256'] == digest(path)
+                and config['original_development_config_sha256'] == digest(original_config)
+                and {'direct_k20/fixed_cv_student_eval.py', 'direct_k20/fixed_cv_student.py',
+                     'ebjd/metrics.py'} <= set(sources)
+                and all(digest(SOURCE / name) == expected for name, expected in sources.items()),
+                'post-development exploratory authorization is limited to the locked HOTEL run')
+        extra = dict(original_development_passed=False,
+                     original_development_config_sha256=digest(original_config))
+    else:
+        path, dev = _verified_dev(run, fold)
+        require(scope == REVIEW_SCOPE and dev['decision']['passed'],
+                'heldout requires an independently passed development fold')
+        fields += ('config_sha256',)
     executed = dev['protocol']['identity']
-    fields = ('S0_sha256', 'S0_epoch', 'j_drop', 'final_checkpoint', 'final_sha256', 'final_epoch', 'config_sha256')
     require(all(identity[key] == executed[key] for key in fields),
             'heldout candidate differs from the development candidate')
     return dict(fold=fold, purpose=TEST, phase='test', seeds=list(SEEDS), identity=identity,
-                dev_score_sha256=digest(path), config_sha256=digest(Path(run) / 'RUN_CONFIG.json'),
-                test_scope='exploratory_frozen_paired_review', **PROTOCOL)
+                dev_score_sha256=digest(path), config_sha256=config_sha,
+                test_scope=scope, **PROTOCOL, **extra)
 
 
 def freeze_test(run, fold, identity):
-    """Record a passed fold's final-epoch admission before any heldout reads."""
+    """Record the authorized final-epoch admission before any heldout reads."""
     out = _path(run, TEST, fold) / 'FROZEN_TEST.json'
     value = _freeze_body(run, fold, identity)
     out.parent.mkdir(parents=True, exist_ok=True)
