@@ -1,0 +1,37 @@
+{
+  "base_commit": "8f40189270ac40bf112422ea674486fdfb7d5e96",
+  "purpose": "heldout_confirmation",
+  "fold": "univ",
+  "S0_epoch": 16,
+  "j_drop": 3,
+  "seeds": [
+    2035,
+    2036,
+    2037,
+    2038,
+    2039
+  ],
+  "K": {
+    "cv": 1,
+    "S16": 20,
+    "hybrid": 20
+  },
+  "frames": 12,
+  "fixed_population": {
+    "all": [
+      947,
+      24334
+    ],
+    "N9plus": [
+      907,
+      24099
+    ]
+  },
+  "command": "python -m direct_k20.univ_cv_attribution",
+  "sources": {
+    "direct_k20/univ_cv_attribution.py": "eb0d23a2c06ba8b3ddc5a98d66a6fc8f03dc41a76bd8aba635c423b37937c2f7",
+    "direct_k20/univ_cv_attribution_cache.py": "30acf8382a5853de321484b9056b79f95578296a4c835da0bb73d6119eda60f5",
+    "direct_k20/univ_cv_attribution_report.py": "761d52d26bfc6b369d7537652abbec3361344b993c06956551b53fb081009bbf",
+    "ebjd/metrics.py": "87df77a0e75de2a026135b49f029d081536d6d1a2b8183a87c27e25869bb826e"
+  }
+}
