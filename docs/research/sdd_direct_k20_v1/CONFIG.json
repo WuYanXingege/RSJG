@@ -1,0 +1,80 @@
+{
+  "student_base": "03849f58392865ccad823e4cb0b58e3ef0778132",
+  "sdd_data_source": "a8d29ddb9f5c055b837497c4a08d66f695d7ca42",
+  "source_manifest_sha256": {
+    "train": "232e51f7089249fc83bdd055a1f279b7535ad6373e7cb95eae31030ea5d8e384",
+    "validation": "7f2501aec2bc66d97e3511ef9aad94c8eb5afe385cd7f8fec982598ffdaa3c28",
+    "test": "3792bfb1cc2b1693407a91bcab81427d342470ecc40d4e18ab4e9c76df1a9c1c"
+  },
+  "split_receipt_sha256": "62114970f9bdeeae1f902dc0d1e56caa438898f222aec11c42f31165ab43c81d",
+  "student": {
+    "seed": 3201,
+    "train_bridge_seed": 3201,
+    "development_seed": 2035,
+    "epochs": 24,
+    "logical_windows": 16,
+    "end_only_epochs": 12,
+    "trajectory_sample_fraction": 0.125,
+    "trajectory_sample_count": "max(1,(logical_batch_window_count+4)//8)",
+    "lr": 0.0003,
+    "weight_decay": 0.0001,
+    "clip_grad_norm": 5.0,
+    "teacher_weight": 0.25,
+    "trajectory_weight": 0.5,
+    "normalization_floor": 1e-06,
+    "evaluation_epochs": [
+      12,
+      16,
+      20,
+      24
+    ],
+    "K": 20,
+    "DDIM_steps": 20,
+    "proposal_eta": 0.0,
+    "checkpoint_steps": true,
+    "precision": "FP32",
+    "ranking": "minimize (max four metric ratios, mean four metric ratios, completed epoch)",
+    "retention": "keep all completed epochs; rank the four evaluated epochs by the fixed selector"
+  },
+  "upstream_recipe_file": "configs/bcep_ebjd_v2/RESOLVED_CONFIG.yaml",
+  "upstream_config_sha256": "0d4034a54443a40f4b046a8e88a423c64f2b7d3ad4e7f14f2b7de0d0be535985",
+  "upstream": [
+    "density",
+    "base-cache",
+    "head",
+    "refined-banks",
+    "H0-coordinate",
+    "edge dependence"
+  ],
+  "upstream_selected_by": [
+    "internal dev final-agent NLL",
+    "five-seed internal dev minFDE",
+    "internal dev H-JADE",
+    "internal dev B JADE"
+  ],
+  "training_units": "meters",
+  "student_selection_unit": "original per-video pixels",
+  "test_unit": "original per-video pixels",
+  "test_seeds": [
+    2035,
+    2036,
+    2037,
+    2038,
+    2039
+  ],
+  "test_K_per_seed": 20,
+  "final_prediction_frames": 12,
+  "dt_seconds": 0.4,
+  "fit_videos": 27,
+  "dev_videos": 3,
+  "final_videos": 17,
+  "metric_weights": {
+    "JADE": "window",
+    "JFDE": "window",
+    "minADE": "person",
+    "minFDE": "person"
+  },
+  "stopping": "select among student epochs 12/16/20/24 once; frozen five-seed test; archive",
+  "checkpoints": "Each stage keeps all epochs, best and last. Top5 by validation among evaluated epochs. Student has four evaluated epochs.",
+  "run": "bash direct_k20/sdd/RUN.sh"
+}

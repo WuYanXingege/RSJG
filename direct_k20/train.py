@@ -193,7 +193,11 @@ def _development(assets, student, output, epoch, should_yield):
         goals, key = _window_goals(assets, student, index, batch, input_grad=False)
         trajectory = _trajectory(assets, batch, goals, key,
                                  seed=RECIPE['development_seed'], input_grad=False)
-        acc.update(trajectory, batch.future, batch.valid)
+        scale = assets.split['members'][index].get('scale_m_per_px')
+        if scale is None:
+            acc.update(trajectory, batch.future, batch.valid)
+        else:
+            acc.update(trajectory / scale, batch.future / scale, batch.valid)
         cursor = position + 1
         if cursor % 50 == 0 or cursor == len(indices) or _should_pause(should_yield):
             seconds = elapsed + time.monotonic()-started
@@ -277,7 +281,9 @@ def train_fold(assets, student, cache, output, *, device='cuda', should_yield=No
     frozen = dict(provider=state_hash(assets.provider), bridge=state_hash(assets.model))
     identity = dict(fold=assets.fold, upstream=assets.identity, cache=cache.identity,
                     train_indices_sha256=canonical_hash(list(indices)), recipe=RECIPE,
-                    frozen=frozen, scales_m=scales, development_B_m=references)
+                    frozen=frozen, scales_m=scales)
+    reference_unit = 'px' if 'scale_m_per_px' in assets.split['members'][indices[0]] else 'm'
+    identity['development_B_' + reference_unit] = references
     immutable(output / 'TRAIN_IDENTITY.json', identity)
     result_path = output / 'TRAINING_RESULT.json'
     if result_path.exists():

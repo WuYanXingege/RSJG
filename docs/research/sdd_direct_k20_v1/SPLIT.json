@@ -1,0 +1,272 @@
+{
+  "schema": "sdd-direct-k20-v1",
+  "manifest_sha256": {
+    "train": "232e51f7089249fc83bdd055a1f279b7535ad6373e7cb95eae31030ea5d8e384",
+    "validation": "7f2501aec2bc66d97e3511ef9aad94c8eb5afe385cd7f8fec982598ffdaa3c28",
+    "test": "3792bfb1cc2b1693407a91bcab81427d342470ecc40d4e18ab4e9c76df1a9c1c"
+  },
+  "split_sha256": "32b4e9e41b40998f0710d8e626d18bd318da141f4947b37de8d3fb882204cef4",
+  "dev_video_rule": "first 3 SHA256(sdd-direct-k20-v1/<video_id>), ascending",
+  "groups": {
+    "train": {
+      "videos": {
+        "bookstore_0": {
+          "windows": 450,
+          "people": 805
+        },
+        "bookstore_1": {
+          "windows": 342,
+          "people": 544
+        },
+        "bookstore_3": {
+          "windows": 301,
+          "people": 423
+        },
+        "coupa_3": {
+          "windows": 351,
+          "people": 639
+        },
+        "deathCircle_0": {
+          "windows": 382,
+          "people": 648
+        },
+        "deathCircle_1": {
+          "windows": 440,
+          "people": 783
+        },
+        "deathCircle_2": {
+          "windows": 3,
+          "people": 16
+        },
+        "deathCircle_3": {
+          "windows": 304,
+          "people": 443
+        },
+        "deathCircle_4": {
+          "windows": 3,
+          "people": 6
+        },
+        "gates_0": {
+          "windows": 98,
+          "people": 109
+        },
+        "gates_3": {
+          "windows": 201,
+          "people": 322
+        },
+        "gates_4": {
+          "windows": 37,
+          "people": 73
+        },
+        "gates_5": {
+          "windows": 26,
+          "people": 34
+        },
+        "gates_7": {
+          "windows": 21,
+          "people": 24
+        },
+        "gates_8": {
+          "windows": 41,
+          "people": 93
+        },
+        "hyang_4": {
+          "windows": 65,
+          "people": 76
+        },
+        "hyang_5": {
+          "windows": 249,
+          "people": 398
+        },
+        "hyang_6": {
+          "windows": 232,
+          "people": 327
+        },
+        "hyang_9": {
+          "windows": 1,
+          "people": 1
+        },
+        "nexus_0": {
+          "windows": 106,
+          "people": 131
+        },
+        "nexus_1": {
+          "windows": 412,
+          "people": 675
+        },
+        "nexus_2": {
+          "windows": 325,
+          "people": 491
+        },
+        "nexus_3": {
+          "windows": 20,
+          "people": 75
+        },
+        "nexus_4": {
+          "windows": 38,
+          "people": 63
+        },
+        "nexus_7": {
+          "windows": 229,
+          "people": 344
+        },
+        "nexus_8": {
+          "windows": 276,
+          "people": 360
+        },
+        "nexus_9": {
+          "windows": 209,
+          "people": 326
+        }
+      },
+      "windows": 5162,
+      "people": 8229
+    },
+    "selection_dev": {
+      "videos": {
+        "bookstore_2": {
+          "windows": 349,
+          "people": 423
+        },
+        "gates_1": {
+          "windows": 192,
+          "people": 268
+        },
+        "gates_6": {
+          "windows": 17,
+          "people": 20
+        }
+      },
+      "windows": 558,
+      "people": 711
+    },
+    "heldout_confirmation": {
+      "videos": {
+        "coupa_0": {
+          "windows": 238,
+          "people": 323
+        },
+        "coupa_1": {
+          "windows": 182,
+          "people": 235
+        },
+        "gates_2": {
+          "windows": 114,
+          "people": 155
+        },
+        "hyang_0": {
+          "windows": 377,
+          "people": 630
+        },
+        "hyang_1": {
+          "windows": 312,
+          "people": 427
+        },
+        "hyang_3": {
+          "windows": 47,
+          "people": 61
+        },
+        "hyang_8": {
+          "windows": 5,
+          "people": 12
+        },
+        "little_0": {
+          "windows": 37,
+          "people": 52
+        },
+        "little_1": {
+          "windows": 104,
+          "people": 110
+        },
+        "little_2": {
+          "windows": 36,
+          "people": 42
+        },
+        "little_3": {
+          "windows": 287,
+          "people": 362
+        },
+        "nexus_5": {
+          "windows": 6,
+          "people": 14
+        },
+        "nexus_6": {
+          "windows": 242,
+          "people": 334
+        },
+        "quad_0": {
+          "windows": 2,
+          "people": 10
+        },
+        "quad_1": {
+          "windows": 2,
+          "people": 20
+        },
+        "quad_2": {
+          "windows": 4,
+          "people": 30
+        },
+        "quad_3": {
+          "windows": 4,
+          "people": 12
+        }
+      },
+      "windows": 1999,
+      "people": 2829
+    }
+  },
+  "train_only_scales": [
+    [
+      0.19444751497430715,
+      0.11869994959616095
+    ],
+    [
+      0.41791169724546234,
+      0.25970828060736123
+    ],
+    [
+      0.584833936343244,
+      0.34468993481374915
+    ],
+    [
+      0.771532502041926,
+      0.4410538819194111
+    ],
+    [
+      0.9263453982902043,
+      0.5167896220904448
+    ],
+    [
+      1.1032796917606105,
+      0.6247478192583655
+    ],
+    [
+      1.29707157156247,
+      0.731945301624947
+    ],
+    [
+      1.5018862506613408,
+      0.8430009242766123
+    ],
+    [
+      1.711652459128109,
+      0.9587642190893897
+    ],
+    [
+      1.920661378112907,
+      1.079596175581189
+    ],
+    [
+      2.1420212137730044,
+      1.2042327548611584
+    ],
+    [
+      2.3937086968564394,
+      1.3302204826690744
+    ]
+  ],
+  "train_only_bridge_scales": {
+    "goal": 1.9972032752499977,
+    "bridge": 0.546826246620278
+  }
+}
