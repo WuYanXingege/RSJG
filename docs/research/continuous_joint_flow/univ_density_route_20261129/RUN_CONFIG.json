@@ -1,0 +1,83 @@
+{
+  "base_commit": "65374df20e8a2efd5381fd8aafac67d64c5066fe",
+  "old_fixed_commit": "8f40189270ac40bf112422ea674486fdfb7d5e96",
+  "hotel_reference_commit": "e03125670815535862320e70d735689dff53ff5f",
+  "direct_reference_commit": "03849f58392865ccad823e4cb0b58e3ef0778132",
+  "scope": "exploratory_univ_density_route",
+  "original_univ_gate": "FAIL",
+  "threshold": 9,
+  "j_drop": 3,
+  "folds": [
+    "univ"
+  ],
+  "training_updates": 0,
+  "branches": {
+    "fixed19plus1": "observed N <= 8; S16",
+    "epoch12": "observed N >= 9; epoch 12"
+  },
+  "development_seed": 2035,
+  "test_seeds": [
+    2035,
+    2036,
+    2037,
+    2038,
+    2039
+  ],
+  "metric_comparison_tolerance_m": 1e-06,
+  "K": 20,
+  "observation_frames": 8,
+  "frames": 12,
+  "dt": 0.4,
+  "DDIM_steps": 20,
+  "eta": 0.0,
+  "precision": "FP32",
+  "source_sha256": {
+    "direct_k20/univ_density_route.py": "c3a6ae5db2a4b980c65c313fc6601c088e9b423b203e03b242f903341f527305",
+    "direct_k20/univ_density_route_run.py": "279aff3d785162bf50faa6d4f44dd3af31d159f7e3a84e2c2b63e2c77893d88b",
+    "direct_k20/univ_density_route_inputs.py": "f17ecac759d68ab3a33ba45679403f6230c769757743d7442dfa925b125da975",
+    "direct_k20/univ_density_route_score.py": "031ef016876e03091b3b14680523957c911a55465d2dee213f754ac2f5014386",
+    "direct_k20/univ_density_route_report.py": "0e758f511698fe72192b90074032b2990b55a633b36486846a6b86406c8acf40",
+    "direct_k20/fixed_cv_student.py": "a8f8831ef974decf7fda6ac19273fa049cebff1e9f8a872497451dd4688f87ce",
+    "direct_k20/fixed_cv_student_eval.py": "4aa7cf59911f90ed0dd3b2bb9ac1e888acf25b90da6324ee50ec240064877298",
+    "direct_k20/fixed_k20_center.py": "1fd7656c57a6faebf02b52ea9d765e44b44091aba0511415f82a0bd9c9388840",
+    "direct_k20/univ_cv_attribution_cache.py": "30acf8382a5853de321484b9056b79f95578296a4c835da0bb73d6119eda60f5",
+    "direct_k20/model.py": "c03d1e9764d89dbf569a6345c53be6359b35a12cec73a0b24e6f0fa77e75fae2",
+    "ebjd/sampling.py": "bfa8f0c3a5ae57ed08a43f30b0d8d55b708ce669cf1142c63ff490c49201ff8b",
+    "ebjd/metrics.py": "87df77a0e75de2a026135b49f029d081536d6d1a2b8183a87c27e25869bb826e"
+  },
+  "upstream": {
+    "main_commit": "65374df20e8a2efd5381fd8aafac67d64c5066fe",
+    "old_test_commit": "8f40189270ac40bf112422ea674486fdfb7d5e96",
+    "S16_sha256": "d97dc5f7459406c19bddaaca005bf1d79b31610c9fb2fecba2015a5e48917eeb",
+    "epoch12_sha256": "d3a60da07f2f12ffefdcd2cbb1e5df1bfd12c9b6151154035e5dbf7e54a68e5a",
+    "split_sha256": "5ae70bd6361d2d185e11ab2a82f9996045926937393839b3bf1d2e1153a8d214",
+    "upstream_manifest_sha256": "f88ac1ae910020e9c8c32784c4caa4741792a9eb3320a83374e964e55d123ba9",
+    "main_run_config_sha256": "87458f32e410ec8e0a8142604ead83bb70e8beadd40864075064640a98de4c0e",
+    "epoch12_training_sha256": "57af80a6a0e7b71449511295ea29847e4f246c5112c6144b95c6d94d84f01314",
+    "original_development_passed": false,
+    "original_development_score_sha256": "3d19dabfbdfbe1d11f54b2719c61903fd1a802b9436e83573c11b50747619f9f",
+    "epoch12_dev_export_sha256": "f2d7870322f9a567299202bc08c8868ce06fe6ab6a11d325908f577c8e825b04",
+    "epoch12_dev_seal_sha256": "be2cab7ffdfefd7a209d98fca9f322ebb9914c2c8124735c19a71e7cc2ed6068",
+    "old_cv_dev_seal_sha256": "67b6b1f928bfbfb426d30b56dbda9c4f683723ae93faeaf48023cdcd44db4d82",
+    "old_fixed_test_source_sha256": {
+      "RUN_CONFIG.json": "13d34b81e53d79943488be20955cbde0e06f9c5b4e359999c2766e1b7b0dd4d7",
+      "FROZEN_TEST.json": "1113abe76711ad02f58c08c99f014d0475d13872c56b0287164be54b5852202f",
+      "EXPORT_CONFIG.json": "1123c76b5c2d083e96793aeddf9aeea9b725a25362ab22061c4283646271b440",
+      "PREDICTION_HASHES.csv": "739c41b0aa5fc7a162f4b10fd1b6b112d124cfb9b6a00db86d473c875d925c78"
+    }
+  },
+  "model_checkpoints": {
+    "fixed19plus1": "d97dc5f7459406c19bddaaca005bf1d79b31610c9fb2fecba2015a5e48917eeb",
+    "epoch12": "d3a60da07f2f12ffefdcd2cbb1e5df1bfd12c9b6151154035e5dbf7e54a68e5a"
+  },
+  "GPU_minimum_free_mib": 12500,
+  "GPU_allocator_fraction": 0.82,
+  "environment": {
+    "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+    "OMP_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "1",
+    "CUDA_VISIBLE_DEVICES": "0"
+  },
+  "command": "python -m direct_k20.univ_density_route_run"
+}

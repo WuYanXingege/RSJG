@@ -1,0 +1,71 @@
+{
+  "scope": "按折采用不同版本的探索性汇总",
+  "folding": "equal-weight mean per seed",
+  "seed_sd": "sample SD, ddof=1",
+  "sources": {
+    "eth": {
+      "commit": "03849f58392865ccad823e4cb0b58e3ef0778132",
+      "root": "docs/research/continuous_joint_flow/direct_k20_joint_20261126",
+      "per_seed_file": "PER_SEED.csv",
+      "per_seed_sha256": "2862e8269f2c41cdbd0025172bf7f367e2a8c193f356adad8aa64de6d4535bc3",
+      "scoring_receipt_file": "SCORE_RECEIPT.json",
+      "scoring_receipt_sha256": "b1a2dd1099d2f2eb83da02be25be13594190bd7eba73a6ad57b036d6e8c531ea",
+      "variant": "original Direct-K20",
+      "windows": 253,
+      "agents": 364
+    },
+    "zara1": {
+      "commit": "03849f58392865ccad823e4cb0b58e3ef0778132",
+      "root": "docs/research/continuous_joint_flow/direct_k20_joint_20261126",
+      "per_seed_file": "PER_SEED.csv",
+      "per_seed_sha256": "2862e8269f2c41cdbd0025172bf7f367e2a8c193f356adad8aa64de6d4535bc3",
+      "scoring_receipt_file": "SCORE_RECEIPT.json",
+      "scoring_receipt_sha256": "b1a2dd1099d2f2eb83da02be25be13594190bd7eba73a6ad57b036d6e8c531ea",
+      "variant": "original Direct-K20",
+      "windows": 705,
+      "agents": 2356
+    },
+    "zara2": {
+      "commit": "03849f58392865ccad823e4cb0b58e3ef0778132",
+      "root": "docs/research/continuous_joint_flow/direct_k20_joint_20261126",
+      "per_seed_file": "PER_SEED.csv",
+      "per_seed_sha256": "2862e8269f2c41cdbd0025172bf7f367e2a8c193f356adad8aa64de6d4535bc3",
+      "scoring_receipt_file": "SCORE_RECEIPT.json",
+      "scoring_receipt_sha256": "b1a2dd1099d2f2eb83da02be25be13594190bd7eba73a6ad57b036d6e8c531ea",
+      "variant": "original Direct-K20",
+      "windows": 998,
+      "agents": 5910
+    },
+    "hotel": {
+      "commit": "e03125670815535862320e70d735689dff53ff5f",
+      "root": "docs/research/continuous_joint_flow/fixed_cv_hotel_exploratory_20261129",
+      "per_seed_file": "test/hotel/PER_SEED.csv",
+      "per_seed_sha256": "834a47832135a9685a85eb207f66bb1754fd29bea6fead8369f8a07505d76c96",
+      "scoring_receipt_file": "test/hotel/SCORE_RECEIPT.json",
+      "scoring_receipt_sha256": "759b282810c4cb730f834fd217ed4fb0fd4255b6e2082afdfa24411fdae31c2a",
+      "variant": "frozen epoch 12",
+      "windows": 445,
+      "agents": 1197
+    },
+    "univ": {
+      "baseline": {
+        "commit": "8f40189270ac40bf112422ea674486fdfb7d5e96",
+        "root": "docs/research/continuous_joint_flow/fixed_k20_cv_followup_20261128",
+        "per_seed_file": "univ_test/PER_SEED.csv",
+        "per_seed_sha256": "687c1ff33e0483cab02a85b1d6245bb86cbfa6e4e2e860c4c207ba5408452d53",
+        "scoring_receipt_file": "univ_test/SCORE_RECEIPT.json",
+        "scoring_receipt_sha256": "595e3db42bb0f46def17a214780dabc08ae4d11a5e5465f4755ef399be1f7063",
+        "variant": "fixed 19+1"
+      },
+      "routed": {
+        "variant": "frozen density route",
+        "per_seed_file": "test/PER_SEED.csv",
+        "per_seed_sha256": "96fc9ed7735735d27e38be433cc1cda300163bb199e112130e1c12f4881d7c93",
+        "scoring_receipt_sha256": "8f17961b6864ff6ae90ccda222809ab0d0761bca045f7910f53abab30cc73b56"
+      },
+      "windows": 947,
+      "agents": 24334,
+      "max_same_seed_baseline_difference_m": 1.6653345369377348e-16
+    }
+  }
+}
