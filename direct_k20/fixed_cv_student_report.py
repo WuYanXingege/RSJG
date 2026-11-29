@@ -136,12 +136,37 @@ def _resource_lines(root, fold, development, test):
     return items
 
 
+def _hotel_followup(root, development):
+    if development is None or development['decision']['passed']:
+        return None
+    followup = root.parent / 'fixed_cv_hotel_exploratory_20261129'
+    delivery = followup / 'DELIVERY.json'
+    if not delivery.is_file():
+        return None
+    record = read(delivery)
+    sha = record['verified_remote_sha']
+    path = followup / 'test' / 'hotel'
+    score = read(path / 'SCORE_RECEIPT.json')
+    frozen = read(path / 'FROZEN_TEST.json')
+    require(record['sha'] == sha
+            and digest(root / 'dev' / 'hotel' / 'SCORE_RECEIPT.json') == frozen['dev_score_sha256']
+            and frozen['test_scope'] == 'hotel_exploratory_after_development_fail'
+            and frozen['original_development_passed'] is False
+            and score['protocol']['identity'] == frozen['identity']
+            and score['prediction_seal_sha256'] == digest(path / 'PREDICTIONS_FROZEN.json'),
+            'the separately authorized HOTEL test differs from the failed development candidate')
+    base = ('https://github.com/WuYanXingege/RSJG/blob/' + sha
+            + '/docs/research/continuous_joint_flow/fixed_cv_hotel_exploratory_20261129')
+    return score, base
+
+
 def build_report(run, archive):
     """Copy only anonymous results and generate a Chinese report from receipts."""
     root, doc = Path(run), Path(archive)
     doc.mkdir(parents=True, exist_ok=True)
     development = {fold: _section(root, doc, 'dev', fold) for fold in FOLDS}
     tests = {fold: _section(root, doc, 'test', fold) for fold in FOLDS}
+    hotel_followup = _hotel_followup(root, development['hotel'])
     headline = []
     for fold in ('univ', 'hotel'):
         dev, tested = development[fold], tests[fold]
@@ -150,6 +175,11 @@ def build_report(run, archive):
             headline.append(_joint_and_marginal_descriptions(fold, tested or dev))
         else:
             headline.append(f'{fold.upper()} 尚未完成第 12 轮开发评分。')
+    if hotel_followup:
+        score, _ = hotel_followup
+        row = score['groups']['all']
+        headline.append(f"HOTEL 追加探索性测试的全体 JFDE 和 minFDE 分别变化 "
+                        f"{row['delta_JFDE_cm']:+.4f} 和 {row['delta_minFDE_cm']:+.4f} cm。")
     lines = [
         '# HOTEL 与 UNIV 固定匀速槽 K20 实验',
         ''.join(headline),
@@ -167,7 +197,7 @@ def build_report(run, archive):
         lines.append(f'## {fold.upper()}')
         if dev:
             lines.extend(['### 开发集独立验收', _metrics_table(fold, dev),
-                          '通过开发验收。' if dev['decision']['passed'] else '开发验收未通过，本折止于开发集。',
+                          '通过开发验收。' if dev['decision']['passed'] else '原方案的开发验收未通过。',
                           _gate_table(dev['decision']),
                           f'[开发汇总](dev/{fold}/SUMMARY.csv) · [开发匿名逐窗](dev/{fold}/PER_WINDOW.csv) · '
                           f'[开发评分收据](dev/{fold}/SCORE_RECEIPT.json)'])
@@ -175,6 +205,13 @@ def build_report(run, archive):
             lines.extend(['### 五种子探索性冻结测试', _metrics_table(fold, tested),
                           f'[测试汇总](test/{fold}/SUMMARY.csv) · [测试逐种子](test/{fold}/PER_SEED.csv) · '
                           f'[测试匿名逐窗](test/{fold}/PER_WINDOW.csv) · [测试冻结](test/{fold}/FROZEN_TEST.json)'])
+        if fold == 'hotel' and hotel_followup:
+            score, base = hotel_followup
+            lines.extend(['### 追加授权的五种子探索性测试',
+                          '按用户追加指令，使用同一第 12 轮完成独立 HOTEL 测试。原开发判定为未通过。',
+                          _metrics_table(fold, score),
+                          f'[独立报告]({base}/README.md) · [逐种子 CSV]({base}/test/hotel/PER_SEED.csv) · '
+                          f'[匿名逐窗 CSV]({base}/test/hotel/PER_WINDOW.csv)'])
         resources = _resource_lines(root, fold, dev, tested)
         if resources:
             lines.extend(['### 实际计算', *resources])
