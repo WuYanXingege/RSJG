@@ -1,0 +1,54 @@
+{
+  "base_commit": "59735b1cba2f7344953dce99c9623a3a1240d3d5",
+  "fold": "hotel",
+  "test_scope": "hotel_exploratory_after_development_fail",
+  "original_development_passed": false,
+  "original_development_config_sha256": "87458f32e410ec8e0a8142604ead83bb70e8beadd40864075064640a98de4c0e",
+  "development_score_sha256": "c27a9778cc30e7998a6db5654b678ca06c9431bfe4a303ca6203bca95359ef1f",
+  "final_sha256": "bc0932e050bfeb7ff79399153232bef99a86432c17ff2cc207f21af4d76f593c",
+  "final_epoch": 12,
+  "S0_sha256": "43be503d852c9d713f464810f0cc9263e08d1b5d0310a5f9b99ff28872deb87a",
+  "S0_epoch": 24,
+  "j_drop": 7,
+  "seeds": [
+    2035,
+    2036,
+    2037,
+    2038,
+    2039
+  ],
+  "K": 20,
+  "frames": 12,
+  "ddim_steps": 20,
+  "eta": 0.0,
+  "source_sha256": {
+    "direct_k20/fixed_cv_hotel_test_run.py": "16c0792c4b590695e86277c0c9036c798de132850554e0d369d185dae748842c",
+    "direct_k20/fixed_cv_student_eval.py": "4e1d1e5fa2867cfb9b65269c1c1d06743dc6f83374fbd38595d69680c1d4a7fe",
+    "direct_k20/fixed_cv_student.py": "a8f8831ef974decf7fda6ac19273fa049cebff1e9f8a872497451dd4688f87ce",
+    "direct_k20/model.py": "c03d1e9764d89dbf569a6345c53be6359b35a12cec73a0b24e6f0fa77e75fae2",
+    "direct_k20/fixed_k20_center.py": "1fd7656c57a6faebf02b52ea9d765e44b44091aba0511415f82a0bd9c9388840",
+    "direct_k20/fixed_k20_inputs.py": "b5f99fef87c749af8ca574d8b30850afde9e2e16970e9bd1c3cbbbf288ddb924",
+    "ebjd/metrics.py": "87df77a0e75de2a026135b49f029d081536d6d1a2b8183a87c27e25869bb826e",
+    "ebjd/sampling.py": "bfa8f0c3a5ae57ed08a43f30b0d8d55b708ce669cf1142c63ff490c49201ff8b"
+  },
+  "additional_training_updates": 0,
+  "windows_per_seed": 445,
+  "agents_per_seed": 1197,
+  "focus": "N2_8",
+  "focus_windows_per_seed": 301,
+  "focus_agents_per_seed": 1053,
+  "resource": {
+    "companion": {
+      "allocator_fraction": 0.18,
+      "start_free_mib": 6144,
+      "yield_free_mib": 3500
+    },
+    "serial_fallback": {
+      "allocator_fraction": 0.82,
+      "start_free_mib": 12500,
+      "yield_free_mib": 0
+    },
+    "original_training_uninterrupted": true
+  },
+  "command": "python -m direct_k20.fixed_cv_hotel_test_run"
+}

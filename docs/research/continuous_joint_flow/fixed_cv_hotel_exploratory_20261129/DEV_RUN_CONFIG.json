@@ -1,0 +1,228 @@
+{
+  "base_commit": "88f99b3dc2212b5cb5aeeb0e379f7e157fbe227e",
+  "implementation_commit": "bf514539c5ac74b77b0be457d5c64d521c815ae3",
+  "source_sha256": {
+    "direct_k20/fixed_cv_student.py": "a8f8831ef974decf7fda6ac19273fa049cebff1e9f8a872497451dd4688f87ce",
+    "direct_k20/fixed_cv_student_train.py": "888dc136ced675dd1262516cddcfea2d61b77a3729b8c9f3eaf97e954c39b1e9",
+    "direct_k20/fixed_cv_student_run.py": "738ff9fb4dea9e650b9557376a8dcbbaec08f6ba451b0d8f5bc56938b0cdc3e4",
+    "direct_k20/fixed_cv_student_eval.py": "4aa7cf59911f90ed0dd3b2bb9ac1e888acf25b90da6324ee50ec240064877298",
+    "direct_k20/model.py": "c03d1e9764d89dbf569a6345c53be6359b35a12cec73a0b24e6f0fa77e75fae2",
+    "direct_k20/train.py": "5f54f34c85931eb76cc6f3ab40e3e8a4a9b7f7b016c5ccc8d7b63dcae8c9f89f",
+    "direct_k20/interaction_train.py": "490e67032a82b43cc9b37d6b362c9318b2dfbd62ffd829474040a54c99de891a",
+    "direct_k20/fixed_k20_center.py": "1fd7656c57a6faebf02b52ea9d765e44b44091aba0511415f82a0bd9c9388840",
+    "direct_k20/fixed_k20_inputs.py": "b5f99fef87c749af8ca574d8b30850afde9e2e16970e9bd1c3cbbbf288ddb924",
+    "ebjd/metrics.py": "87df77a0e75de2a026135b49f029d081536d6d1a2b8183a87c27e25869bb826e",
+    "ebjd/sampling.py": "bfa8f0c3a5ae57ed08a43f30b0d8d55b708ce669cf1142c63ff490c49201ff8b"
+  },
+  "inputs": {
+    "hotel": {
+      "fold": "hotel",
+      "S0_checkpoint": "<host-path-sha256:e3950147515b179d58fe023319ae9e5ce0f0d5b9843c4b8c7e0e8d30d4da1d96>",
+      "S0_sha256": "43be503d852c9d713f464810f0cc9263e08d1b5d0310a5f9b99ff28872deb87a",
+      "S0_epoch": 24,
+      "S0_training_receipt_sha256": "1524b9f8677cee88e8637dc7c771b05cc1bcb2653639f5e9059a01c6beb39ea2",
+      "S0_dev_reference": {
+        "JADE": 0.35811641039787034,
+        "JFDE": 0.7109034293856429,
+        "minADE": 0.20964505981074247,
+        "minFDE": 0.3396556240646875
+      },
+      "upstream_sha256": "1d2213853865f67091b7fd55314a2fedf52d62aabfbc278183d54406f7eda9f1",
+      "scales_m": {
+        "JADE": 0.33929696761333616,
+        "JFDE": 0.6273388679232994,
+        "minADE": 0.21893737595274232,
+        "minFDE": 0.36810079783820615
+      },
+      "scales_sha256": "3dfc1ad16be8af56b98f559b8af55696438919cde0e5b4da86bf3233c1da433f",
+      "split_sha256": "e687943ef6a52525551194c69b78cd79bf8496621d2d7bc4a0b40189c5ec8f4e",
+      "train_manifest_sha256": "cb11111a4af756e7d76f031eb292710007f582ead2f8c94410aebd069a36138b",
+      "train_windows": 3118,
+      "train_agents": 29676,
+      "dev_manifest_sha256": "62be77faae33b5d848bac88445b6134d7b7e5f314162168318ae9654638e809f",
+      "dev_windows": 688,
+      "dev_agents": 5203,
+      "dev_cache": {
+        "dev_endpoint_seal_sha256": "00a5f36fc36f84603877b060a409b8293aa6bf441eb147c5cac09dd40b7117ed",
+        "dev_path_seal_sha256": "f33fc710a30ff5e210fc5c24f803819921f4dae6ae6f3966ba0d54474825ffbf",
+        "archive_score_sha256": "cb7292f6a3366da53a962dff4ac00006fac50b0a018e7c8da5a2e3f7707f02f3"
+      },
+      "dev_max_people": 42,
+      "j_drop": 7,
+      "focus": "N2_8",
+      "main_baseline": "native S24",
+      "train_endpoint_cache": {
+        "fold": "hotel",
+        "purpose": "train",
+        "model": "S0",
+        "S0_sha256": "43be503d852c9d713f464810f0cc9263e08d1b5d0310a5f9b99ff28872deb87a",
+        "S0_epoch": 24,
+        "split_sha256": "e687943ef6a52525551194c69b78cd79bf8496621d2d7bc4a0b40189c5ec8f4e",
+        "train_member_sha256": "cb11111a4af756e7d76f031eb292710007f582ead2f8c94410aebd069a36138b",
+        "K": 20,
+        "frames": 12,
+        "dt": 0.4,
+        "unit": "m",
+        "observation_grouping": "greedy mean of final three frame distances <= 2m",
+        "code_sha256": "be13a5cbdc3471ec6ceef7dcceefdb106393970e0191a35fc85712e01e373871",
+        "cache_sha256": "82e7a92bb19aa157a7a0a84c183ca26197b149f53d03d44c7918653b705d6c93"
+      },
+      "dev_path_cache": {
+        "dev_endpoint_seal_sha256": "00a5f36fc36f84603877b060a409b8293aa6bf441eb147c5cac09dd40b7117ed",
+        "dev_path_seal_sha256": "f33fc710a30ff5e210fc5c24f803819921f4dae6ae6f3966ba0d54474825ffbf",
+        "archive_score_sha256": "cb7292f6a3366da53a962dff4ac00006fac50b0a018e7c8da5a2e3f7707f02f3"
+      }
+    },
+    "univ": {
+      "fold": "univ",
+      "S0_checkpoint": "<host-path-sha256:41c7cf7b988732ca62b0ca6ab83634a0711a17a959fde06032d7ec39fd9300b8>",
+      "S0_sha256": "d97dc5f7459406c19bddaaca005bf1d79b31610c9fb2fecba2015a5e48917eeb",
+      "S0_epoch": 16,
+      "S0_training_receipt_sha256": "a9016bd946027d1c63fe903ba8d07db021107cedafe594d5b62c7fb151de4c95",
+      "S0_dev_reference": {
+        "JADE": 0.3126739212626238,
+        "JFDE": 0.5916586000400437,
+        "minADE": 0.18194899713720328,
+        "minFDE": 0.28550899827512954
+      },
+      "upstream_sha256": "f88ac1ae910020e9c8c32784c4caa4741792a9eb3320a83374e964e55d123ba9",
+      "scales_m": {
+        "JADE": 0.2596698802080937,
+        "JFDE": 0.4389659340640719,
+        "minADE": 0.17843820229259835,
+        "minFDE": 0.28677690344848994
+      },
+      "scales_sha256": "41917f0d0bc91fde1d3fb80cde4d7bae45c3950a87702c60cfaeda8daac7dba7",
+      "split_sha256": "5ae70bd6361d2d185e11ab2a82f9996045926937393839b3bf1d2e1153a8d214",
+      "train_manifest_sha256": "9bf6399a57e74ce27bd9e993ccab960da9c2ba340a3c7816f6684bca2c2b1232",
+      "train_windows": 2719,
+      "train_agents": 9874,
+      "dev_manifest_sha256": "73bddc20d2fed4ca44842b968ece84166ac9d70ce86b00f63879fd3a70f2c3ae",
+      "dev_windows": 622,
+      "dev_agents": 2800,
+      "dev_cache": {
+        "dev_endpoint_seal_sha256": "a3cee00ddb6923b3f91f3edf528938c9ffd06913c0037770073133dd2e704166",
+        "dev_path_seal_sha256": "4bf6b1b7e34a0aef0adc0274aa7125026af887c181acfaa84c57a393fbc8c276",
+        "archive_score_sha256": "cb7292f6a3366da53a962dff4ac00006fac50b0a018e7c8da5a2e3f7707f02f3"
+      },
+      "dev_max_people": 13,
+      "j_drop": 3,
+      "focus": "N9plus",
+      "main_baseline": "fixed 19+1 from S16",
+      "train_endpoint_cache": {
+        "fold": "univ",
+        "purpose": "train",
+        "model": "S0",
+        "S0_sha256": "d97dc5f7459406c19bddaaca005bf1d79b31610c9fb2fecba2015a5e48917eeb",
+        "S0_epoch": 16,
+        "split_sha256": "5ae70bd6361d2d185e11ab2a82f9996045926937393839b3bf1d2e1153a8d214",
+        "train_member_sha256": "9bf6399a57e74ce27bd9e993ccab960da9c2ba340a3c7816f6684bca2c2b1232",
+        "K": 20,
+        "frames": 12,
+        "dt": 0.4,
+        "unit": "m",
+        "observation_grouping": "greedy mean of final three frame distances <= 2m",
+        "code_sha256": "be13a5cbdc3471ec6ceef7dcceefdb106393970e0191a35fc85712e01e373871",
+        "cache_sha256": "e93fb0b2b74fc13c9cdf394e1d55244486cfdbf3f971408805fabd07f961ab0b"
+      },
+      "dev_path_cache": {
+        "dev_endpoint_seal_sha256": "a3cee00ddb6923b3f91f3edf528938c9ffd06913c0037770073133dd2e704166",
+        "dev_path_seal_sha256": "4bf6b1b7e34a0aef0adc0274aa7125026af887c181acfaa84c57a393fbc8c276",
+        "archive_score_sha256": "cb7292f6a3366da53a962dff4ac00006fac50b0a018e7c8da5a2e3f7707f02f3"
+      }
+    }
+  },
+  "folds": [
+    "hotel",
+    "univ"
+  ],
+  "training": {
+    "seed": 3201,
+    "train_bridge_seed": 3201,
+    "development_seed": 2035,
+    "logical_windows": 16,
+    "weight_decay": 0.0001,
+    "clip_grad_norm": 5.0,
+    "trajectory_sample_fraction": 0.125,
+    "trajectory_sample_count": "max(1,(logical_batch_window_count+4)//8)",
+    "trajectory_weight": 0.5,
+    "normalization_floor": 1e-06,
+    "K": 20,
+    "DDIM_steps": 20,
+    "proposal_eta": 0.0,
+    "checkpoint_steps": true,
+    "precision": "FP32",
+    "epochs": 12,
+    "lr": 0.0001,
+    "optimizer": "AdamW",
+    "trajectory_sample_seed": 3202,
+    "coverage_weight": 0.25,
+    "evaluation_epochs": [
+      12
+    ],
+    "ranking": "only the complete final epoch 12 receives a development score",
+    "retention": "all twelve completed epochs and atomic last; rank the sole evaluated final candidate",
+    "recovery": "atomic last after every complete logical update with data order and RNG states"
+  },
+  "K": 20,
+  "frames": 12,
+  "observed_frames": 8,
+  "dt": 0.4,
+  "development_seed": 2035,
+  "test_seeds": [
+    2035,
+    2036,
+    2037,
+    2038,
+    2039
+  ],
+  "only_candidate_epoch": 12,
+  "precision": "FP32",
+  "ddim_steps": 20,
+  "proposal_eta": 0.0,
+  "complete_native_endpoints_computed": 20,
+  "native_bridge_slots": 20,
+  "trainable": [
+    "19 retained queries",
+    "personal",
+    "edge",
+    "latent"
+  ],
+  "frozen": [
+    "CV query buffer",
+    "spatial encoder",
+    "Flow",
+    "CandidateHead",
+    "DDIM bridge"
+  ],
+  "training_retention": "all completed epochs plus last; only epoch 12 is eligible for development scoring",
+  "development_gate": {
+    "tolerance_m": 1e-06,
+    "strictly_lower": [
+      "all/JFDE",
+      "focus/JFDE",
+      "all/minFDE"
+    ],
+    "maximum_increase": [
+      "all/JADE",
+      "focus/JADE",
+      "all/minADE",
+      "focus/minADE",
+      "focus/minFDE"
+    ]
+  },
+  "test_scope": "five-seed exploratory frozen replay for each fold passing independently",
+  "resource": {
+    "allocator_fraction": 0.82,
+    "free_mib": 12500,
+    "one_GPU_worker": true
+  },
+  "environment": {
+    "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+    "OMP_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "1",
+    "CUDA_VISIBLE_DEVICES": "0"
+  },
+  "command": "python -m direct_k20.fixed_cv_student_run"
+}
