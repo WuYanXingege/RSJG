@@ -1,0 +1,119 @@
+{
+  "fold": "eth",
+  "standard_commit": "03849f58392865ccad823e4cb0b58e3ef0778132",
+  "implementation_commit": "553e191e3aff32728b5747977a7c1fc6e122b7fd",
+  "full_archive_commit": "03849f58392865ccad823e4cb0b58e3ef0778132",
+  "full_checkpoint_sha256": "40375f4e25e2aec1b61951e1f86ea9a25cb5e974baa61c51546b17c081988a13",
+  "teacher_cache": "8fb2fb206a0c21d0dea5ba3b585a00eed7d93bde7fc1db5135a56fb2f2e463aa",
+  "upstream": {
+    "A_epoch": 16,
+    "A_sha256": "c0d664bb3d7bde2a5b91428dd5ed4ddb8d31dd5a48291837391f6a85bad88473",
+    "B_epoch": 30,
+    "B_sha256": "778b1d1c209c75f06c9a8a7c63ff8a62f08958968c5263f144dc0f1586df9cb1",
+    "provider": [
+      {
+        "stage": "density",
+        "epoch": 61,
+        "sha256": "41e2d31f678b9820bc562343a0f381b45eeec219ab5370337d64cac2130db815"
+      },
+      {
+        "stage": "head",
+        "epoch": 19,
+        "sha256": "dcb66b1e6a1eedac19b345ff820816e99e452f53978c0ce7daf7d4c0e3c90ae6"
+      }
+    ],
+    "upstream_manifest_sha256": "38c932be53f10931e2e9ef723d117dc79d9f664ba200879b8443bb9b18a63b9b",
+    "B_manifest_sha256": "63187d590d8daa49ba921f9a228137edacf077319636b4f8dded5b309350cafd",
+    "train_bank_sha256": "d78eaebecef2636a82a736ea9071a3f800635852844f4be78431b2b797efb2d1",
+    "fold": "eth",
+    "source_report_commit": "3296fc5968463ed14bf43265c064b3856d55ed30",
+    "historical": {
+      "score_receipt_sha256": "601d80ee406eb01e77e173991cef9f56a296736954b47cb85895bb0a2bbcc53d",
+      "prediction_seal_sha256": "d8e9c12273536e2cc134932c84936e9f45ad09a0faa4f6476ccb9ba1d95110ea",
+      "heldout_members_sha256": "62fccf47b848830f8a7ca367a7e889a367e093e7e39832600169136f9f452f77",
+      "tables": {
+        "PER_SEED.csv": "6bf24631eeb6b1a04d71f19630315eb63b3df387f0d5218d4af20a88bd94502b",
+        "PER_WINDOW.csv": "c417de96dc6e5cf3d5cd109afa22ff59468ea28843ce054dfdbfc54204629cab"
+      }
+    },
+    "split_sha256": "3d781fb113daaca7b08ea6dcac43a1dc522df3e0542b80abcdf603e619e2a28c",
+    "dev_B_seed": 2035,
+    "dev_B": {
+      "JADE": 0.3339318381838429,
+      "JFDE": 0.6667575974418085,
+      "minADE": 0.23529586364002916,
+      "minFDE": 0.4268962570869953
+    }
+  },
+  "standard_recipe": {
+    "seed": 3201,
+    "train_bridge_seed": 3201,
+    "development_seed": 2035,
+    "epochs": 24,
+    "logical_windows": 16,
+    "end_only_epochs": 12,
+    "trajectory_sample_fraction": 0.125,
+    "trajectory_sample_count": "max(1,(logical_batch_window_count+4)//8)",
+    "lr": 0.0003,
+    "weight_decay": 0.0001,
+    "clip_grad_norm": 5.0,
+    "teacher_weight": 0.25,
+    "trajectory_weight": 0.5,
+    "normalization_floor": 1e-06,
+    "evaluation_epochs": [
+      12,
+      16,
+      20,
+      24
+    ],
+    "K": 20,
+    "DDIM_steps": 20,
+    "proposal_eta": 0.0,
+    "checkpoint_steps": true,
+    "precision": "FP32",
+    "ranking": "minimize (max four metric ratios, mean four metric ratios, completed epoch)",
+    "retention": "keep all completed epochs; rank the four evaluated epochs by the fixed selector"
+  },
+  "teacher_coefficients": {
+    "A-only": [
+      0.25,
+      0
+    ],
+    "B-only": [
+      0,
+      0.25
+    ],
+    "Full": [
+      0.25,
+      0.25
+    ]
+  },
+  "normalization": "unchanged: TA / (20 * people * train B minFDE); TB / (20 * multi windows * train B JFDE)",
+  "singletons": "TB absent; truth endpoint and sampled trajectory losses retained",
+  "train_seed": 3201,
+  "dev_seed": 2035,
+  "test_seeds": [
+    2035,
+    2036,
+    2037,
+    2038,
+    2039
+  ],
+  "K": 20,
+  "shuffle_repetitions": 32,
+  "shuffle_rng": "PCG64 from SHA256 of [eth-full-permute-v1,seed,window,kind]; independent permutations of complete person paths",
+  "retention": "Keep all 24 completed resumable epoch files, best, last, final. TOP5 ranks only the four prescribed dev epochs; no fifth evaluated epoch exists and no extra evaluation is introduced.",
+  "gpu_policy": {
+    "protect_sdd": true,
+    "max_eth_workers_while_sdd": 1,
+    "max_eth_workers_without_sdd": 2,
+    "allocator_fraction": 0.24,
+    "start_min_free_MiB": 6500,
+    "yield_free_MiB": 3000,
+    "allocator_fraction_after_sdd": 0.4,
+    "repeated_oom_while_sdd": "wait for SDD completion after two attempts"
+  },
+  "selection": "minimum (maximum dev ratio, mean dev ratio, completed epoch); compare only epochs 12/16/20/24",
+  "weights_locations": "training host",
+  "training_runs_allowed": 2
+}
