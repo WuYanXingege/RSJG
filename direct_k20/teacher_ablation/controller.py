@@ -1,4 +1,5 @@
 """Queue one isolated ZARA1 worker and publish only the verified study directory."""
+from concurrent.futures import ThreadPoolExecutor
 import fcntl
 import os
 import subprocess
@@ -11,15 +12,24 @@ def git(*args):
     return subprocess.check_output(['git',*args],cwd=SRC,text=True).strip()
 
 
-def idle_card():
-    gpus=subprocess.check_output(['nvidia-smi','--query-gpu=index,uuid,memory.free',
+def available_cards():
+    rows=subprocess.check_output(['nvidia-smi','--query-gpu=uuid,memory.free',
                                   '--format=csv,noheader,nounits'],text=True)
-    apps=subprocess.check_output(['nvidia-smi','--query-compute-apps=gpu_uuid','--format=csv,noheader'],text=True)
-    for row in gpus.splitlines():
-        index,uuid,free=(s.strip() for s in row.split(','))
-        if uuid not in apps.splitlines() and int(free)>=12500:
-            return uuid
-    return None
+    return {uuid.strip():int(free) for uuid,free in (line.split(',') for line in rows.splitlines())}
+
+
+def worker(card, label, fraction):
+    env=dict(os.environ,CUDA_VISIBLE_DEVICES=card,CUBLAS_WORKSPACE_CONFIG=':4096:8',
+             ZARA1_GPU_FRACTION=str(fraction),OMP_NUM_THREADS='2',MKL_NUM_THREADS='2',OPENBLAS_NUM_THREADS='1')
+    command=[sys.executable,'-u','-m','direct_k20.teacher_ablation.study']
+    command+=['export'] if label=='export' else ['train',label]
+    with (RUN/(label+'.log')).open('a') as log:
+        return subprocess.run(command,cwd=SRC,env=env,stdout=log,stderr=subprocess.STDOUT).returncode
+
+
+def checked_worker(card,label,fraction):
+    code=worker(card,label,fraction)
+    require(code==0,f'{label} failed with exit code {code}')
 
 
 def main():
@@ -32,15 +42,22 @@ def main():
         try:
             require((DOC/'RETENTION_CHECK.json').is_file() and (DOC/'SHUFFLE_RECEIPT.json').is_file(),'missing CPU receipts')
             if not (DOC/'SCORE_RECEIPT.json').exists() or not (DOC/'SELECTION.csv').exists():
-                status('waiting_for_idle_gpu')
-                while (card:=idle_card()) is None:
-                    time.sleep(45)
-                status('training_and_export',gpu_uuid=card)
-                env=dict(os.environ,CUDA_VISIBLE_DEVICES=card,CUBLAS_WORKSPACE_CONFIG=':4096:8',
-                         OMP_NUM_THREADS='2',MKL_NUM_THREADS='2',OPENBLAS_NUM_THREADS='1')
-                with (RUN/'training.log').open('a') as log:
-                    subprocess.run([sys.executable,'-u','-m','direct_k20.teacher_ablation.study','gpu'],
-                                   cwd=SRC,env=env,stdout=log,stderr=subprocess.STDOUT,check=True)
+                cards=available_cards()
+                card=max(cards,key=cards.get)
+                labels=('A-only','B-only')
+                status('parallel_training',gpu_uuid=card,variants=labels,allocator_fraction_per_student=.24)
+                with ThreadPoolExecutor(max_workers=2) as pool:
+                    results=list(pool.map(lambda label: worker(card,label,.24),labels))
+                for label,code in zip(labels,results):
+                    if code==75:
+                        status('resume_after_cuda_oom',variant=label,gpu_uuid=card)
+                        while available_cards()[card]<9500:
+                            time.sleep(30)
+                        checked_worker(card,label,.46)
+                    else:
+                        require(code==0,f'{label} failed with exit code {code}')
+                status('frozen_test_export',gpu_uuid=card)
+                checked_worker(card,'export',.38)
                 status('scoring')
                 subprocess.run([sys.executable,'-m','direct_k20.teacher_ablation.study','score'],cwd=SRC,check=True)
             receipt=read(DOC/'SCORE_RECEIPT.json')

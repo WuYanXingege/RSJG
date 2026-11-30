@@ -1,5 +1,6 @@
 """Train and freeze both students before either new test export."""
 import csv
+import os
 import statistics
 import time
 
@@ -34,18 +35,28 @@ def train(assets,teachers):
     return result
 
 
-def run_gpu():
-    config()
+def gpu_assets():
     torch.set_num_threads(2)
     configure_cuda()
-    torch.cuda.set_per_process_memory_fraction(.82)
+    torch.cuda.set_per_process_memory_fraction(float(os.environ['ZARA1_GPU_FRACTION']))
     assets=load_fold('zara1',RUN,'cuda')
     require(assets.frozen_states()==read(DOC/'ASSET_CHECK.json')['frozen_state_hashes'],'upstream state differs')
+    return assets
+
+
+def train_one(label):
+    require(label in MODELS[:2], 'unknown single-teacher variant')
+    train(gpu_assets(),label)
+
+
+def export_both():
     selected={}
     for label in MODELS[:2]:
-        write(RUN/'PHASE.json',dict(stage='training',variant=label))
-        result=train(assets,label)
+        result=read(RUN/label/'training/TRAINING_RESULT.json')
+        require(result['completed_epochs']==24 and result['identity']['teacher_supervision']==label and
+                digest(result['selected_checkpoint'])==result['selected_sha256'],'incomplete training pair')
         selected[label]={k:result[k] for k in ('selected_epoch','selected_checkpoint','selected_sha256')}
+    assets=gpu_assets()
     selected['Full']=read(EARLY/'FROZEN_STUDENTS.json')['folds']['zara1']
     barrier=RUN/'FROZEN_STUDENTS.json'
     immutable(barrier,dict(selected=selected,config_sha256=digest(DOC/'CONFIG.json'),
@@ -142,4 +153,12 @@ def score():
 
 if __name__=='__main__':
     import sys
-    {'gpu':run_gpu,'score':score}[sys.argv[1]]()
+    try:
+        if sys.argv[1] == 'train':
+            train_one(sys.argv[2])
+        else:
+            {'export':export_both,'score':score}[sys.argv[1]]()
+    except torch.cuda.OutOfMemoryError:
+        import traceback
+        traceback.print_exc()
+        sys.exit(75)
