@@ -1,0 +1,65 @@
+{
+  "verified_cache_files": 2889,
+  "teacher_cache_identity": {
+    "teacher_identity": {
+      "A_epoch": 15,
+      "A_sha256": "bf85c688ec1fb96bbcea3de1384f54e9f5abd40c91be38294fe3cd11c0eb210f",
+      "B_epoch": 6,
+      "B_sha256": "fc7d9cca99769b12f2366eda20396130f547534248c82451e1041d640ff8389d",
+      "provider": [
+        {
+          "stage": "density",
+          "epoch": 61,
+          "sha256": "b83a7bbe40568d82e162488642f1d75422019b1ac1112808f324f5328aca5178"
+        },
+        {
+          "stage": "head",
+          "epoch": 7,
+          "sha256": "19127da8421557578f12a7b3250b92eedbaf95841a51cc837ffb59617a3b00af"
+        }
+      ],
+      "upstream_manifest_sha256": "2a05686a19ff122fc353f71f35c66a2635572c8a1e35838dcb824659bff9a115",
+      "B_manifest_sha256": "dea2368905998dc8c937246154ff09b4c6d90710a04d4735b09d1f5db7d060db",
+      "train_bank_sha256": "d25cb323f50d434bf51ea05731de5a967e0c9ffa7302e8c1f4aa177a5445d978",
+      "fold": "zara1",
+      "source_report_commit": "3296fc5968463ed14bf43265c064b3856d55ed30",
+      "historical": {
+        "score_receipt_sha256": "9f968c638413e8d0f69b59d221f4c13452cb52c63b426c0e2db5e3364b83253d",
+        "prediction_seal_sha256": "4e9dc8a51ca73f955883acf36ed9e7ec6b5bcb6897f5d2cfabf86948028def0c",
+        "heldout_members_sha256": "d7e20b793be2115a544c191e2d84e7a2b9049cac65dd296fe0d7eb7ba156389a",
+        "tables": {
+          "PER_SEED.csv": "dcde07f414f53428c8d7140f3751e4701cb40b2d7bb41566ed3d02a4f16fe6a8",
+          "PER_WINDOW.csv": "b5a5e0c2b6624e142115057d222239ceea835561226a7b1af68d3e785fcbee5f"
+        }
+      },
+      "split_sha256": "c021422e469f6a86e5d3c0dbcf52f8f7e5ab812eb5ecfdfcd335f9780cc7e998",
+      "dev_B_seed": 2035,
+      "dev_B": {
+        "JADE": 0.352340999137105,
+        "JFDE": 0.6913416453792635,
+        "minADE": 0.2380095291433171,
+        "minFDE": 0.42489901439140804
+      }
+    },
+    "teachers_manifest_sha256": "bace61b0d96b717324bdd88449dd4880f41f500e43d0f443dd5e07b2686a3e91",
+    "scale_receipt_sha256": "1d8175b9639a696b1c9b9646b85b85d6ca234d8fc68ed1a51742d2eacfae4a4f",
+    "train_member_count": 2889,
+    "scale_member_count": 256,
+    "scale_members_sha256": "452abf447aa4455976a652e3418e191f6f2cb8e9acea7111ccd225bbb84b2975",
+    "scales": {
+      "JADE": 0.33138836627858836,
+      "JFDE": 0.6202552568986448,
+      "minADE": 0.2302420693837876,
+      "minFDE": 0.38579977963125767
+    }
+  },
+  "frozen_state_hashes": {
+    "bridge_and_A": "53ef3542682674e608663b0cf315652a7a5b9625d66c629feb22f99f82b77fa4",
+    "provider": "6fbd6316780c93c54e29ae00992db6bec04fdc5d1dd22b137fdb82fdeba92640",
+    "B": "ea96bfc5273adda0fa0e90f4326775cd312321f1244eaf6f7e94947dede6e79b"
+  },
+  "initial_student_sha256": "73fd0ed5fcbbe90e57fa2707a11646d86df2da2e578e08329d7989d36b6020b4",
+  "full_checkpoint_sha256": "f642535b7ca5bc8928bc53c62ab4c85569b545e4f5dab05937c0a5c83aa75e09",
+  "existing_compatible_single_teacher_runs": [],
+  "training_updates_in_audit": 0
+}

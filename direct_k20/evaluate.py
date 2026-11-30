@@ -89,7 +89,7 @@ def _benchmark(assets, reader, identity, rows, output):
 
 
 @torch.no_grad()
-def export_fold(assets, student, selected, barrier_path, output):
+def export_fold(assets, student, selected, barrier_path, output, *, status_root=RUN, benchmark=True):
     """Only observation arrays are read at generation time."""
     output.mkdir(parents=True, exist_ok=True)
     split = assets.split
@@ -150,9 +150,10 @@ def export_fold(assets, student, selected, barrier_path, output):
                         'student endpoints depend on evaluation seed')
                 rows.append(row)
             if ordinal % 50 == 0 or ordinal == len(indices):
-                status(RUN, 'STUDENT_TEST_EXPORT', fold=assets.fold, windows=ordinal,
+                status(status_root, 'STUDENT_TEST_EXPORT', fold=assets.fold, windows=ordinal,
                     total=len(indices), elapsed_seconds=time.monotonic()-started)
-        timing = _benchmark(assets, reader, identity, rows, output)
+        timing = (_benchmark(assets, reader, identity, rows, output) if benchmark else
+                  dict(A_ddim_calls=0, B_ddim_calls=0))
     seal = output / 'PREDICTIONS_FROZEN.json'
     if not seal.exists():
         immutable(seal, dict(identity=identity, rows=rows, seal_unix=time.time(), truth_reads=0,

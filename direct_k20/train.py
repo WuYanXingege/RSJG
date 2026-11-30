@@ -258,7 +258,7 @@ def _latest(checkpoints, identity):
     return state
 
 
-def train_fold(assets, student, cache, output, *, device='cuda', should_yield=None):
+def train_fold(assets, student, cache, output, *, device='cuda', should_yield=None, teachers='Full'):
     """Train exactly one fold, preserving each complete epoch and its resume state."""
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
@@ -278,6 +278,9 @@ def train_fold(assets, student, cache, output, *, device='cuda', should_yield=No
     identity = dict(fold=assets.fold, upstream=assets.identity, cache=cache.identity,
                     train_indices_sha256=canonical_hash(list(indices)), recipe=RECIPE,
                     frozen=frozen, scales_m=scales, development_B_m=references)
+    require(teachers in ('A-only', 'B-only', 'Full'), 'unknown teacher supervision')
+    if teachers != 'Full':
+        identity['teacher_supervision'] = teachers
     immutable(output / 'TRAIN_IDENTITY.json', identity)
     result_path = output / 'TRAINING_RESULT.json'
     if result_path.exists():
@@ -344,6 +347,10 @@ def train_fold(assets, student, cache, output, *, device='cuda', should_yield=No
                 MA=RECIPE['trajectory_weight']/(probability*n_agents*scales['minADE']) if sample_count else 0.,
                 JA=RECIPE['trajectory_weight']/(probability*n_windows*scales['JADE']) if sample_count else 0.,
             )
+            if teachers == 'A-only':
+                w['TB'] = 0.
+            elif teachers == 'B-only':
+                w['TA'] = 0.
             optimizer.zero_grad(set_to_none=True)
             batch_values = torch.zeros(len(value_names), device=device, dtype=torch.float64)
             for pos, index in enumerate(batch_indices):

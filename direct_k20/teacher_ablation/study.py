@@ -1,0 +1,145 @@
+"""Train and freeze both students before either new test export."""
+import csv
+import statistics
+import time
+
+import torch
+from bcep_formal.data import FormalData
+from bcep_joint.common import seed_all
+from bcep_v2.runtime import configure_cuda
+from direct_k20.assets import load_fold
+from direct_k20.evaluate import _read_prediction, export_fold, verify_export
+from direct_k20.model import Student
+from direct_k20.train import train_fold
+from ebjd.metrics import MetricAccumulator, hard_metric_statistics
+from joint_flow_fourfold.inputs import state_hash
+from joint_flow_fourfold.scoring import _window_metrics
+from .common import (DOC,EARLY,FULL,GROUPS,METRICS,MODELS,ORIGINAL,RUN,SEEDS,cache,config,csvwrite,digest,
+                     full_rows,immutable,read,reference,require,write)
+
+
+def train(assets,teachers):
+    supervision=cache(assets)
+    seed_all(3201)
+    student=Student().cuda()
+    require(state_hash(student)==read(DOC/'ASSET_CHECK.json')['initial_student_sha256'],'initial student differs')
+    result=train_fold(assets,student,supervision,RUN/teachers/'training',teachers=teachers)
+    require(result and result['completed_epochs']==24 and result['identity']['teacher_supervision']==teachers
+            and digest(result['selected_checkpoint'])==result['selected_sha256'],'variant incomplete')
+    history=read(RUN/teachers/'training/EPOCH_METRICS.json')
+    full=read(ORIGINAL/'training/EPOCH_METRICS.json')
+    for a,b in zip(history,full,strict=True):
+        for k in ('epoch','windows','agents','multi_windows','update','train_ddim_calls','sampled_agents'):
+            require(a[k]==b[k],f'logical batch or trajectory sampling changed: {k}')
+    return result
+
+
+def run_gpu():
+    config()
+    torch.set_num_threads(2)
+    configure_cuda()
+    torch.cuda.set_per_process_memory_fraction(.82)
+    assets=load_fold('zara1',RUN,'cuda')
+    require(assets.frozen_states()==read(DOC/'ASSET_CHECK.json')['frozen_state_hashes'],'upstream state differs')
+    selected={}
+    for label in MODELS[:2]:
+        write(RUN/'PHASE.json',dict(stage='training',variant=label))
+        result=train(assets,label)
+        selected[label]={k:result[k] for k in ('selected_epoch','selected_checkpoint','selected_sha256')}
+    selected['Full']=read(EARLY/'FROZEN_STUDENTS.json')['folds']['zara1']
+    barrier=RUN/'FROZEN_STUDENTS.json'
+    immutable(barrier,dict(selected=selected,config_sha256=digest(DOC/'CONFIG.json'),
+                           training_truth='train_only',K=20,seeds=list(SEEDS)))
+    public={label:dict(epoch=v['selected_epoch'],sha256=v['selected_sha256']) for label,v in selected.items()}
+    immutable(DOC/'FROZEN.json',dict(weights=public,freeze_sha256=digest(barrier),fold='zara1'))
+    for label in MODELS[:2]:
+        write(RUN/'PHASE.json',dict(stage='export',variant=label))
+        ck=selected[label]
+        require(digest(ck['selected_checkpoint'])==ck['selected_sha256'],'frozen checkpoint changed')
+        payload=torch.load(ck['selected_checkpoint'],weights_only=False,map_location='cpu')
+        require(payload['completed_epoch']==ck['selected_epoch'] and payload['identity']['teacher_supervision']==label,
+                'frozen epoch or variant mismatch')
+        student=Student().cuda().eval().requires_grad_(False)
+        student.load_state_dict(payload['student'],strict=True)
+        export_fold(assets,student,ck,barrier,RUN/label/'test',status_root=RUN/label,benchmark=False)
+
+
+def score():
+    torch.set_num_threads(1)
+    ref=reference()
+    barrier=RUN/'FROZEN_STUDENTS.json'
+    selected=read(barrier)['selected']
+    rows={}
+    proofs={}
+    for label in MODELS[:2]:
+        rows[label],proofs[label]=verify_export('zara1',ref,RUN/label/'test',barrier,selected[label])
+    rows['Full'],proofs['Full']=full_rows(ref)
+    seal=RUN/'ALL_PREDICTIONS_SEALED.json'
+    if not seal.exists():
+        immutable(seal,dict(models=proofs,freeze_sha256=digest(barrier),seal_unix=time.time(),new_pairs=7050))
+    sealed=read(seal)
+    require(sealed['models']==proofs and sealed['freeze_sha256']==digest(barrier),'global prediction seal changed')
+    first_truth=time.time()
+    require(first_truth>=sealed['seal_unix'],'unsealed predictions')
+    reader=FormalData(ref['split'],'scoring',verify=False)
+    totals={(label,seed,g):MetricAccumulator() for label in MODELS for seed in SEEDS for g in GROUPS}
+    windows=[]
+    for idx in ref['indices']:
+        batch=reader.batch([idx],'heldout_confirmation',truth=True)
+        n=int(batch.valid.sum())
+        for seed in SEEDS:
+            result=dict(seed=seed,window=rows['Full'][seed,idx]['window'],people=n)
+            for label in MODELS:
+                info=rows[label][seed,idx]
+                directory=FULL if label=='Full' else RUN/label/'test'
+                require(info['n']==n and info['window']==result['window'],'misaligned sample')
+                path=directory/info['file']
+                require(digest(path)==info['sha256'],'prediction changed during scoring')
+                pred=torch.from_numpy(_read_prediction(path,n))[None]
+                stats=hard_metric_statistics(pred,batch.future,batch.valid)
+                stats_row=_window_metrics(stats,'')
+                result.update({label+'_'+m:stats_row[m] for m in METRICS})
+                for g in GROUPS:
+                    if g=='all' or (g=='multi' and n>1) or (g=='N_ge_9' and n>=9):
+                        totals[label,seed,g].update_statistics(stats)
+            windows.append(result)
+    official={(int(r['seed']),r['group']):r for r in csv.DictReader((EARLY/'PER_SEED.csv').open())}
+    per_seed=[]
+    main=[]
+    contrasts=[]
+    for group in GROUPS:
+        for label in MODELS:
+            metrics=[]
+            for seed in SEEDS:
+                z=totals[label,seed,group].as_dict()
+                require(z['scene_count']=={'all':705,'multi':602,'N_ge_9':28}[group],'incorrect population')
+                if label=='Full':
+                    require(all(abs(z[m]-float(official[seed,group]['new_'+m]))<1e-6 for m in METRICS),'Full replay differs')
+                item=dict(model=label,seed=seed,group=group,windows=z['scene_count'],people=z['agent_count'])
+                item.update({m:z[m] for m in METRICS})
+                per_seed.append(item)
+                metrics.append(item)
+            record=dict(model=label,group=group,windows=metrics[0]['windows'],people=metrics[0]['people'])
+            record.update({m+'_m':statistics.mean(u[m] for u in metrics) for m in METRICS})
+            main.append(record)
+        for label in MODELS[:2]:
+            item=dict(contrast='Full - '+label,group=group)
+            for m in METRICS:
+                vals=[100*(totals['Full',s,group].as_dict()[m]-totals[label,s,group].as_dict()[m]) for s in SEEDS]
+                item.update({m+'_mean_cm':statistics.mean(vals),m+'_sample_sd_cm':statistics.stdev(vals)})
+            contrasts.append(item)
+    csvwrite('PER_WINDOW.csv',windows)
+    csvwrite('PER_SEED.csv',per_seed)
+    csvwrite('RESULTS.csv',main)
+    csvwrite('PAIRED.csv',contrasts)
+    write(DOC/'SCORE_RECEIPT.json',dict(global_seal_sha256=digest(seal),freeze_sha256=digest(barrier),
+        seal_unix=sealed['seal_unix'],first_new_test_truth_unix=first_truth,prediction_seals=proofs,
+        test_ddim_calls={'A-only':3525,'B-only':3525,'Full':0},verified_window_seed_pairs_per_student=3525,
+        files={n:digest(DOC/n) for n in ('PER_WINDOW.csv','PER_SEED.csv','RESULTS.csv','PAIRED.csv')}))
+    from .report import report
+    report(main,contrasts)
+
+
+if __name__=='__main__':
+    import sys
+    {'gpu':run_gpu,'score':score}[sys.argv[1]]()
