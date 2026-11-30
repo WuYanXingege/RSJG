@@ -91,8 +91,7 @@ def export(assets,student,identity):
     return rows
 
 
-def score(split,rows):
-    directory=RUN/'test'
+def score(split, rows, *, directory=RUN/'test', doc=DOC, models=MODELS, read_arrays=validate):
     seal=read(directory/'SEALED.json')
     require(rows==seal['rows'] and len(rows)==9995,'missing full prediction seal')
     keys={(row['seed'],row['window']):row for row in rows}
@@ -121,15 +120,15 @@ def score(split,rows):
             for seed in SEEDS:
                 row=keys[seed,ordinal]
                 require(row['member_sha256']==window_key(split,i),'score key mismatch')
-                arrays=validate(directory/row['file'],row)
-                end=arrays['Direct-K20'][:,:,-1]
+                arrays=read_arrays(directory/row['file'],row)
+                end=arrays[models[-1]][:,:,-1]
                 if first is None:
                     first=end.copy()
                 else:
                     endpoints_max=max(endpoints_max,float(np.abs(first-end).max()))
                     np.testing.assert_allclose(end,first,atol=1e-6,rtol=1e-6)
                 result=dict(window=ordinal,seed=seed,n=n,group=subgroup)
-                for name in MODELS:
+                for name in models:
                     pred=torch.from_numpy(arrays[name])[None]/scale
                     stats=hard_metric_statistics(pred,truth,valid)
                     local=MetricAccumulator()
@@ -139,7 +138,7 @@ def score(split,rows):
                     for k in METRICS:
                         result[f'{name}_{k}']=local.as_dict()[k]
                 for k in METRICS:
-                    result['delta_'+k]=result['Direct-K20_'+k]-result['B_'+k]
+                    result['delta_'+k]=result[models[-1]+'_'+k]-result[models[1]+'_'+k]
                 all_diffs.append(result)
             ordinal+=1
     require(ordinal==1999,'incomplete score')
@@ -147,28 +146,28 @@ def score(split,rows):
     for group in GROUPS:
         for seed in SEEDS:
             r=dict(group=group,seed=seed)
-            for name in MODELS:
+            for name in models:
                 metric=by_seed[seed,group,name].as_dict()
                 r.update(windows=metric['scene_count'],people=metric['agent_count'])
                 r.update({name+'_'+k:metric[k] for k in METRICS})
-            r.update({'delta_'+k:r['Direct-K20_'+k]-r['B_'+k] for k in METRICS})
+            r.update({'delta_'+k:r[models[-1]+'_'+k]-r[models[1]+'_'+k] for k in METRICS})
             per_seed.append(r)
-    csvwrite(DOC/'PER_WINDOW.csv',all_diffs)
-    csvwrite(DOC/'PER_SEED.csv',per_seed)
+    csvwrite(doc/'PER_WINDOW.csv',all_diffs)
+    csvwrite(doc/'PER_SEED.csv',per_seed)
     table=[]
     for group in GROUPS:
         group_rows=[r for r in per_seed if r['group']==group]
-        for name in (*MODELS,'delta'):
+        for name in (*models,'delta'):
             row=dict(group=group,model=name,windows=group_rows[0]['windows'],people=group_rows[0]['people'])
             for metric in METRICS:
                 values=[r[name+'_'+metric] for r in group_rows]
                 row[metric+'_px']=statistics.mean(values)
                 row[metric+'_sd_px']=statistics.stdev(values)
             table.append(row)
-    csvwrite(DOC/'SUMMARY.csv',table)
-    write(DOC/'SCORE_RECEIPT.json',dict(seal_sha256=digest(directory/'SEALED.json'),unique_windows=ordinal,
+    csvwrite(doc/'SUMMARY.csv',table)
+    write(doc/'SCORE_RECEIPT.json',dict(seal_sha256=digest(directory/'SEALED.json'),unique_windows=ordinal,
           pairs=len(rows),student_endpoint_max_seed_difference_m=endpoints_max,student_train_epochs=24,
-          DDIM_test_calls_per_model=len(rows),outputs={p:digest(DOC/p) for p in ('PER_WINDOW.csv','PER_SEED.csv','SUMMARY.csv')}))
+          DDIM_test_calls_per_model=len(rows),outputs={p:digest(doc/p) for p in ('PER_WINDOW.csv','PER_SEED.csv','SUMMARY.csv')}))
     return table
 
 
