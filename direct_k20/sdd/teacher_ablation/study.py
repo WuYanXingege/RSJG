@@ -164,6 +164,15 @@ def score():
         archived=old[r['group'],r['seed']]
         for m in METRICS:
             require(abs(float(archived['Direct-K20_'+m])-float(r['Full_'+m]))<1e-8,'Full replay changed')
+    counts={'all':(1999,2829), 'N=1':(1472,1472), 'N=2-8':(523,1309), 'N>=9':(4,48)}
+    for row in per:
+        require((int(row['windows']),int(row['people']))==counts[row['group']],'group coverage changed')
+    archived_windows=records(data.DOC/'PER_WINDOW.csv')
+    window_rows=records(DOC/'PER_WINDOW.csv')
+    require(len(window_rows)==len(archived_windows)==9995,'window count changed')
+    for original,current in zip(archived_windows,window_rows,strict=True):
+        require(all(original[k]==current[k] for k in ('window','seed','group','n')), 'window key changed')
+        require(all(abs(float(original['Direct-K20_'+k])-float(current['Full_'+k]))<1e-7 for k in METRICS),'Full window replay mismatch')
     paired=[]
     for group in evaluation.GROUPS:
         for variant in NAMES[:2]:
@@ -188,6 +197,23 @@ def score():
         if r['group']=='N=2-8':
             lines.append(f"- {r['comparison']}：JFDE {r['JFDE']:+.4f} ± {r['JFDE_sd']:.4f}，minFDE {r['minFDE']:+.4f} ± {r['minFDE_sd']:.4f}。")
     lines+=['','N≥9 仅四窗，作描述性报告。联合项按窗等权，边缘项按人次加权。Full 复用 S24 与 9,995 个封存预测。新增两次独立训练，每次 24 轮。','','复现命令：从本分支运行 `bash direct_k20/sdd/teacher_ablation/run.sh`。']
+    teachers=[row for row in records(data.DOC/'SUMMARY.csv') if row['model'] in ('A','B')]
+    evaluation.csvwrite(DOC/'TEACHER_REFERENCE.csv',teachers)
+    lines+=['','## 教师参考','', '下列全体测试指标来自冻结的教师本身。','','| 教师 | JADE | JFDE | minADE | minFDE |','|---|---:|---:|---:|---:|']
+    for row in teachers:
+        if row['group']=='all':
+            lines.append('| '+' | '.join([row['model']]+[f"{float(row[m+'_px']):.4f}" for m in METRICS])+' |')
+    selection=[]
+    for name in NAMES:
+        directory=FULL if name=='Full' else RUN/name
+        record=read(directory/'TRAINING_RESULT.json')
+        for epoch in read(directory/'EPOCH_METRICS.json'):
+            if epoch['dev']:
+                selection.append(dict(student=name,epoch=epoch['epoch'],sha256=epoch['sha256'],
+                       selected=epoch['epoch']==record['selected_epoch'],max_ratio=epoch['dev']['max_ratio'],
+                       mean_ratio=epoch['dev']['mean_ratio'],**{k+'_px':epoch['dev']['metrics'][k] for k in METRICS}))
+    evaluation.csvwrite(DOC/'SELECTION.csv',selection)
+    lines+=['', '各生效权重的轮次和 SHA256 见 FROZEN.json，全部候选轮次的开发集成绩见 SELECTION.csv。']
     (DOC/'README.md').write_text('\n'.join(lines)+'\n')
     receipt=read(DOC/'SCORE_RECEIPT.json')
     receipt.update(full_replay_per_seed_groups=20,full_new_ddim_calls=0,additional_student_trainings=2,paired_sha256=digest(DOC/'PAIRED.csv'))
