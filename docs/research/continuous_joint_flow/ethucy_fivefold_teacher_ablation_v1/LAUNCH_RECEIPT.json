@@ -1,0 +1,52 @@
+{
+  "phase": "running",
+  "pid": 2428396,
+  "unix": 1796092576.357432,
+  "active": {
+    "univ/train:A-only": {
+      "pid": 2428409,
+      "fold": "univ",
+      "kind": "train:A-only",
+      "gpu_uuid": "GPU-078a9326-675c-cb94-af4a-ac46eb77c484"
+    },
+    "univ/train:B-only": {
+      "pid": 2428424,
+      "fold": "univ",
+      "kind": "train:B-only",
+      "gpu_uuid": "GPU-078a9326-675c-cb94-af4a-ac46eb77c484"
+    },
+    "hotel/train:A-only": {
+      "pid": 2428437,
+      "fold": "hotel",
+      "kind": "train:A-only",
+      "gpu_uuid": "GPU-078a9326-675c-cb94-af4a-ac46eb77c484"
+    }
+  },
+  "gpu_concurrency_limits": {
+    "GPU-078a9326-675c-cb94-af4a-ac46eb77c484": 3
+  },
+  "failed": {},
+  "observed_training_updates": {
+    "univ/A-only": {
+      "epoch": 1,
+      "update": 150,
+      "windows": 2400,
+      "total": 2719,
+      "grad_norm": 2.4169490337371826
+    },
+    "univ/B-only": {
+      "epoch": 1,
+      "update": 100,
+      "windows": 1600,
+      "total": 2719,
+      "grad_norm": 2.4791173934936523
+    },
+    "hotel/A-only": {
+      "epoch": 1,
+      "update": 90,
+      "windows": 1440,
+      "total": 3118,
+      "grad_norm": 2.5156397819519043
+    }
+  }
+}
