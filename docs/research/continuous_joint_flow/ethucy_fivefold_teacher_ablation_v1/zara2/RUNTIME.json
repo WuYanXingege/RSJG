@@ -1,0 +1,87 @@
+{
+  "A-only": {
+    "updates": 4032,
+    "completed_epochs": 24,
+    "train_seconds": 13485.914592311252,
+    "development_seconds": 1210.395499292761,
+    "train_ddim_calls": 4020,
+    "development_ddim_calls": 2360,
+    "selected_epoch": 20,
+    "selected_sha256": "f4816ebee28bcb0ef8bb56951c50cb187432eebd86fd1fc1ec3f16e65e57d7df",
+    "reused": false,
+    "GPU_memory": {
+      "device": "NVIDIA GeForce RTX 5070 Ti",
+      "first_trajectory_backward": {
+        "unix": 1796113471.7197173,
+        "people": 3,
+        "peak_allocated_bytes": 1298740736,
+        "peak_reserved_bytes": 3034578944,
+        "finite_loss": true
+      },
+      "peak_allocated_bytes": 3854075392,
+      "peak_reserved_bytes": 4445962240
+    },
+    "test_export_wall_seconds": 2357.605066366028
+  },
+  "B-only": {
+    "updates": 4032,
+    "completed_epochs": 24,
+    "train_seconds": 12228.33317273017,
+    "development_seconds": 1196.148465893697,
+    "train_ddim_calls": 4020,
+    "development_ddim_calls": 2360,
+    "selected_epoch": 20,
+    "selected_sha256": "081e4ef3bfe46e6e96bc6d33edca0e1645a1c2f9ceb6af1056ed2560c06adb57",
+    "reused": false,
+    "GPU_memory": {
+      "device": "NVIDIA GeForce RTX 5070 Ti",
+      "first_trajectory_backward": {
+        "unix": 1796115091.9421413,
+        "people": 3,
+        "peak_allocated_bytes": 1298740736,
+        "peak_reserved_bytes": 3034578944,
+        "finite_loss": true
+      },
+      "peak_allocated_bytes": 3857344512,
+      "peak_reserved_bytes": 4311744512
+    },
+    "test_export_wall_seconds": 2301.1751324399374
+  },
+  "Full": {
+    "updates": 4032,
+    "completed_epochs": 24,
+    "train_seconds": 9548.89511282579,
+    "development_seconds": 1060.5214015704114,
+    "train_ddim_calls": 4020,
+    "development_ddim_calls": 2360,
+    "selected_epoch": 24,
+    "selected_sha256": "814389a242f986f9ad248d302d63aea3283466eedd22462d0f8996d290d63adf",
+    "reused": true
+  },
+  "shuffle": {
+    "Full_seal": {
+      "fold": "zara2",
+      "sha256": "d88b2d9d326896d6a38de9732f7c433dcb2b3fe102c4f75a4b99c07e131d5d9e",
+      "pairs": 4990,
+      "max_seed_endpoint_displacement_m": 0.0
+    },
+    "unit": "m",
+    "new_DDIM": 0,
+    "training_updates": 0,
+    "independent_window_seed_repetitions": 159680,
+    "max_errors": {
+      "agent_minade": 0.0,
+      "agent_minfde": 0.0,
+      "shared": 0.0,
+      "singleton": 0.0,
+      "archive_replay_m": 0.0
+    },
+    "cpu_wall_seconds": 12.559759742114693
+  },
+  "new_training_runs": 2,
+  "test_DDIM_calls": {
+    "A-only": 4990,
+    "B-only": 4990,
+    "Full": 0
+  }
+}

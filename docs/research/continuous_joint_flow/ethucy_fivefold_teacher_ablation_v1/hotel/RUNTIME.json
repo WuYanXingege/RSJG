@@ -1,0 +1,87 @@
+{
+  "A-only": {
+    "updates": 4680,
+    "completed_epochs": 24,
+    "train_seconds": 15109.554224953521,
+    "development_seconds": 1503.6433479534462,
+    "train_ddim_calls": 4680,
+    "development_ddim_calls": 2752,
+    "selected_epoch": 24,
+    "selected_sha256": "5aedc88b2b3ed473b144a9c4982dd7534524e5e1b576877511c678abb8bddbd9",
+    "reused": false,
+    "GPU_memory": {
+      "device": "NVIDIA GeForce RTX 5070 Ti",
+      "first_trajectory_backward": {
+        "unix": 1796095896.2977707,
+        "people": 23,
+        "peak_allocated_bytes": 1506519552,
+        "peak_reserved_bytes": 2843738112,
+        "finite_loss": true
+      },
+      "peak_allocated_bytes": 3854014464,
+      "peak_reserved_bytes": 4469030912
+    },
+    "test_export_wall_seconds": 1034.8594696912915
+  },
+  "B-only": {
+    "updates": 4680,
+    "completed_epochs": 24,
+    "train_seconds": 17560.98649329925,
+    "development_seconds": 1409.228380926419,
+    "train_ddim_calls": 4680,
+    "development_ddim_calls": 2752,
+    "selected_epoch": 12,
+    "selected_sha256": "a921837550433e27b640cfd18f3cc6e9c1bdfac983c456e6c4be94ea00648e18",
+    "reused": false,
+    "GPU_memory": {
+      "device": "NVIDIA GeForce RTX 5070 Ti",
+      "first_trajectory_backward": {
+        "unix": 1796112340.701127,
+        "people": 23,
+        "peak_allocated_bytes": 1506519552,
+        "peak_reserved_bytes": 2843738112,
+        "finite_loss": true
+      },
+      "peak_allocated_bytes": 3854014464,
+      "peak_reserved_bytes": 4469030912
+    },
+    "test_export_wall_seconds": 1027.9402093011886
+  },
+  "Full": {
+    "updates": 4680,
+    "completed_epochs": 24,
+    "train_seconds": 11939.685613084817,
+    "development_seconds": 1279.3272970288526,
+    "train_ddim_calls": 4680,
+    "development_ddim_calls": 2752,
+    "selected_epoch": 24,
+    "selected_sha256": "43be503d852c9d713f464810f0cc9263e08d1b5d0310a5f9b99ff28872deb87a",
+    "reused": true
+  },
+  "shuffle": {
+    "Full_seal": {
+      "fold": "hotel",
+      "sha256": "5c65397b677dc036afce542f83bcf5968b4625673d79ef37042bd39e308617f7",
+      "pairs": 2225,
+      "max_seed_endpoint_displacement_m": 0.0
+    },
+    "unit": "m",
+    "new_DDIM": 0,
+    "training_updates": 0,
+    "independent_window_seed_repetitions": 71200,
+    "max_errors": {
+      "agent_minade": 0.0,
+      "agent_minfde": 0.0,
+      "shared": 0.0,
+      "singleton": 0.0,
+      "archive_replay_m": 0.0
+    },
+    "cpu_wall_seconds": 4.824481298681349
+  },
+  "new_training_runs": 2,
+  "test_DDIM_calls": {
+    "A-only": 2225,
+    "B-only": 2225,
+    "Full": 0
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "A-only": {
+    "updates": 4080,
+    "completed_epochs": 24,
+    "train_seconds": 11845.859980966896,
+    "development_seconds": 1264.7441102205776,
+    "train_ddim_calls": 4080,
+    "development_ddim_calls": 2488,
+    "selected_epoch": 12,
+    "selected_sha256": "3719fc26840d9c95833f9de991a8d0a6ab0490c1042e7053713bde76080eb5a5",
+    "reused": false,
+    "GPU_memory": {
+      "device": "NVIDIA GeForce RTX 5070 Ti",
+      "first_trajectory_backward": {
+        "unix": 1796095006.2685714,
+        "people": 7,
+        "peak_allocated_bytes": 750668288,
+        "peak_reserved_bytes": 2023751680,
+        "finite_loss": true
+      },
+      "peak_allocated_bytes": 941544960,
+      "peak_reserved_bytes": 2082471936
+    },
+    "test_export_wall_seconds": 3027.3420897182077
+  },
+  "B-only": {
+    "updates": 4080,
+    "completed_epochs": 24,
+    "train_seconds": 11932.063799014315,
+    "development_seconds": 1262.224784819875,
+    "train_ddim_calls": 4080,
+    "development_ddim_calls": 2488,
+    "selected_epoch": 20,
+    "selected_sha256": "2a18ead39a0b1199a667f1902f812c681a7ab23d63ee941007f79a7172bb95d1",
+    "reused": false,
+    "GPU_memory": {
+      "device": "NVIDIA GeForce RTX 5070 Ti",
+      "first_trajectory_backward": {
+        "unix": 1796095077.1926355,
+        "people": 7,
+        "peak_allocated_bytes": 750668288,
+        "peak_reserved_bytes": 2113929216,
+        "finite_loss": true
+      },
+      "peak_allocated_bytes": 939918848,
+      "peak_reserved_bytes": 2153775104
+    },
+    "test_export_wall_seconds": 2880.456244105939
+  },
+  "Full": {
+    "updates": 4080,
+    "completed_epochs": 24,
+    "train_seconds": 9602.788024296984,
+    "development_seconds": 1110.1996583086438,
+    "train_ddim_calls": 4080,
+    "development_ddim_calls": 2488,
+    "selected_epoch": 16,
+    "selected_sha256": "d97dc5f7459406c19bddaaca005bf1d79b31610c9fb2fecba2015a5e48917eeb",
+    "reused": true
+  },
+  "shuffle": {
+    "Full_seal": {
+      "fold": "univ",
+      "sha256": "48b75ebe2942e5bad9abc96424684a3ad03380c4f443ddcdbbbd7ba6c4029409",
+      "pairs": 4735,
+      "max_seed_endpoint_displacement_m": 0.0
+    },
+    "unit": "m",
+    "new_DDIM": 0,
+    "training_updates": 0,
+    "independent_window_seed_repetitions": 151520,
+    "max_errors": {
+      "agent_minade": 0.0,
+      "agent_minfde": 0.0,
+      "shared": 0.0,
+      "archive_replay_m": 0.0
+    },
+    "cpu_wall_seconds": 22.45172521006316
+  },
+  "new_training_runs": 2,
+  "test_DDIM_calls": {
+    "A-only": 4735,
+    "B-only": 4735,
+    "Full": 0
+  }
+}
