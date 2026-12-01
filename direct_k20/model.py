@@ -1,5 +1,7 @@
 """Direct K20 endpoint student with frozen, input-differentiable native decoding."""
 
+import hashlib
+import json
 import torch
 from scipy.optimize import linear_sum_assignment
 from torch import nn
@@ -19,6 +21,24 @@ K = 20
 FRAMES = 12
 NATIVE_ATOL = 1e-6
 NATIVE_RTOL = 1e-6
+QUERY_PERMUTATION_SALT = 'sdd-component-ablation-query-input-v1'
+
+
+def query_permutation(scene_id, agent_ids, device=None):
+    """Observation-keyed bijections, independent of agent order and DDIM seed."""
+    agents = [str(a) for a in agent_ids]
+    if not agents or len(set(agents)) != len(agents):
+        raise ValueError('query assignment requires unique valid agent IDs')
+    if len(agents) == 1:
+        return torch.arange(K, device=device)[:, None]
+    # SDD IDs end in start-end; the random key uses only the observed start.
+    prefix, frames = str(scene_id).rsplit(':', 1)
+    observed_id = prefix + ':observed-start:' + frames.split('-')[0]
+    def key(agent, slot):
+        return hashlib.sha256(json.dumps([QUERY_PERMUTATION_SALT, observed_id, agent, slot],
+                                        separators=(',', ':')).encode()).digest()
+    columns = [sorted(range(K), key=lambda slot: (key(agent, slot), slot)) for agent in agents]
+    return torch.tensor(columns, device=device, dtype=torch.long).T.contiguous()
 
 
 def _mlp(input_features, output_features):
@@ -29,14 +49,17 @@ def _mlp(input_features, output_features):
 class Student(nn.Module):
     """The same ordered query set defines the worlds for all valid agents."""
 
-    def __init__(self):
+    def __init__(self, component='Full'):
         super().__init__()
+        if component not in ('Full', 'S1', 'S2'):
+            raise ValueError('unknown student component intervention')
+        self.component = component  # No state-dict change; strict Full loading remains valid.
         self.queries = nn.Parameter(torch.randn(K, 32))
         self.personal = _mlp(128 + 32, 64)
         self.edge = _mlp(64 + 64 + 4, 64)
         self.latent = _mlp(64 + 64, 2)
 
-    def forward(self, observed, context, edges=None):
+    def forward(self, observed, context, edges=None, *, scene_id=None, agent_ids=None):
         n = len(observed)
         if n < 1 or observed.shape != (n, 8, 2) or context.shape != (n, 128):
             raise ValueError('expected one packed observation and its per-agent context')
@@ -49,10 +72,15 @@ class Student(nn.Module):
         velocity = (position - observed[:, -4]) / 1.2
         relative = torch.cat((position[sender] - position[receiver],
                               velocity[sender] - velocity[receiver]), dim=-1)
-        query_inputs = torch.cat((context.unsqueeze(0).expand(K, -1, -1),
-                                  self.queries[:, None].expand(-1, n, -1)), dim=-1)
+        if self.component == 'S2':
+            if scene_id is None or agent_ids is None or len(agent_ids) != n:
+                raise ValueError('S2 requires the observed window and stable agent identities')
+            queries = self.queries[query_permutation(scene_id, agent_ids, observed.device)]
+        else:
+            queries = self.queries[:, None].expand(-1, n, -1)
+        query_inputs = torch.cat((context.unsqueeze(0).expand(K, -1, -1), queries), dim=-1)
         personal = self.personal(query_inputs)
-        if receiver.numel():
+        if receiver.numel() and self.component != 'S1':
             messages = self.edge(torch.cat((personal[:, receiver], personal[:, sender],
                                             relative.unsqueeze(0).expand(K, -1, -1)), dim=-1))
             incidence = F.one_hot(receiver, num_classes=n).to(personal.dtype).T
@@ -165,16 +193,16 @@ def head_with_input_grad(provider, observed, maps, valid, goals, context, featur
 
 
 def student_endpoints(student, provider, observed, maps, valid, context, features, edges=None,
-                      *, input_grad=False):
+                      *, input_grad=False, scene_id=None, agent_ids=None):
     """Apply exactly one correction to the ordered scene query set."""
     if valid.shape != (len(observed),) or not valid.all():
         raise ValueError('use a packed window containing only valid agents')
     if input_grad:
-        latent = student(observed, context, edges)
+        latent = student(observed, context, edges, scene_id=scene_id, agent_ids=agent_ids)
         raw = flow_world.__wrapped__(provider, observed, context, latent)
         return head_with_input_grad(provider, observed, maps, valid, raw, context, features)
     with torch.no_grad():
-        latent = student(observed, context, edges)
+        latent = student(observed, context, edges, scene_id=scene_id, agent_ids=agent_ids)
         raw = flow_world(provider, observed, context, latent)
         goals, _ = provider.head(provider.base, observed, maps, valid, raw,
                                  context, features, dict(layout=GEOMETRY))
@@ -271,7 +299,7 @@ def preflight(student, model, provider, batch, teacher_a, teacher_b, window_key,
         bridge_context = model.encode_context(batch.observed, batch.semantic_maps, batch.valid)
     edges = undirected_edges(observed)
     noise = student_noise(window_key, agents, seed, observed.device)
-    latent = student(observed, context, edges)
+    latent = student(observed, context, edges, scene_id=batch.scene_ids[0], agent_ids=agents)
     raw = flow_world.__wrapped__(provider, observed, context, latent)
     goals = head_with_input_grad(provider, observed, maps, valid, raw, context, features)
     with torch.no_grad():
@@ -285,9 +313,14 @@ def preflight(student, model, provider, batch, teacher_a, teacher_b, window_key,
     first_eleven = torch.linalg.vector_norm(
         path[..., :11, :] - batch.future[:, None, :, :11, :], dim=-1).mean()
     parameters = tuple(student.named_parameters())
-    gradients = torch.autograd.grad(first_eleven, tuple(p for _, p in parameters))
+    gradients = torch.autograd.grad(first_eleven, tuple(p for _, p in parameters),
+                                    allow_unused=student.component == 'S1')
     grad_l2 = {}
     for (name, _), gradient in zip(parameters, gradients):
+        if student.component == 'S1' and name.startswith('edge.'):
+            if gradient is not None:
+                raise ValueError('disabled student edge participated in S1')
+            continue
         if not bool(torch.isfinite(gradient).all()) or not bool(gradient.norm() > 0):
             raise ValueError(f'first-eleven-frame gradient missing or nonfinite in {name}')
         grad_l2[name] = float(gradient.norm())
@@ -304,8 +337,10 @@ def preflight(student, model, provider, batch, teacher_a, teacher_b, window_key,
         order = agent_order.flip(0)
         reordered_context, reordered_features = spatial_encoding(
             provider.base, observed[order], maps[order], valid[order])
+        reordered_agents = [agents[i] for i in order.tolist()]
         reordered_goals = student_endpoints(student, provider, observed[order], maps[order], valid[order],
-                                            reordered_context, reordered_features)
+                                            reordered_context, reordered_features,
+                                            scene_id=batch.scene_ids[0], agent_ids=reordered_agents)
         torch.testing.assert_close(reordered_goals, goals[:, order], rtol=NATIVE_RTOL, atol=NATIVE_ATOL)
         reordered_agents = [agents[i] for i in order.tolist()]
         reordered_noise = student_noise(window_key, reordered_agents, seed, observed.device)

@@ -157,6 +157,10 @@ class GeometryConditionedJointDenoiser(nn.Module):
         self.ctf_feedback_basis = ctf_feedback_basis
         self.ctf_feedback_eta = 0.0 if ctf_feedback_basis == "legacy" else 1.0
         self.proposal_conditioned = bool(proposal_conditioned)
+        # Frozen-inference component switches; defaults preserve all historical
+        # forwards and these plain attributes add no checkpoint state entries.
+        self.physical_feedback_enabled = True
+        self.future_geometry_enabled = True
         self.state_stem = nn.Sequential(nn.Linear(2, dim), nn.LayerNorm(dim))
         if self.proposal_conditioned:
             self.proposal_embedding = nn.Sequential(
@@ -364,8 +368,10 @@ class GeometryConditionedJointDenoiser(nn.Module):
         future = future.permute(0, 1, 2, 5, 3, 4).contiguous()
         physical_feedback, future = self._align_ctf_feedback(
             physical_feedback, future)
-        hidden = hidden + gate * physical_feedback
-        combined = observed + gate.view(batch, 1, 1, 1, 1, 1) * future
+        if self.physical_feedback_enabled:
+            hidden = hidden + gate * physical_feedback
+        combined = (observed + gate.view(batch, 1, 1, 1, 1, 1) * future
+                    if self.future_geometry_enabled else observed)
         for block in self.blocks[3:]:
             if use_block_checkpoints and self.training and torch.is_grad_enabled():
                 with record_function("ebjd.denoiser_block_checkpoint"):

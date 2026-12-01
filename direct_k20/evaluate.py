@@ -41,7 +41,8 @@ def _predict(assets, student, batch, key, seed):
 
     context, features = encode_observed(assets.provider, batch)
     goals = student_endpoints(student, assets.provider, batch.observed[0],
-        batch.semantic_maps[0], batch.valid[0], context, features)
+        batch.semantic_maps[0], batch.valid[0], context, features,
+        scene_id=batch.scene_ids[0], agent_ids=batch.agent_ids[0])
     bridge_context = assets.model.encode_context(batch.observed, batch.semantic_maps, batch.valid)
     noise = student_noise(key, batch.agent_ids[0], seed, goals.device)
     path = decode_student(assets.model, bridge_context, goals, noise)

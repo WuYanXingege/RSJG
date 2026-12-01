@@ -1,0 +1,103 @@
+{
+  "base": "4e2a828afc0a5b48af337f8ea56c807b3768b5f0",
+  "branch": "experiment/sdd-direct-k20-component-ablation",
+  "dataset": "SDD",
+  "training_runs_max": 2,
+  "recipe": {
+    "seed": 3201,
+    "train_bridge_seed": 3201,
+    "development_seed": 2035,
+    "epochs": 24,
+    "logical_windows": 16,
+    "end_only_epochs": 12,
+    "trajectory_sample_fraction": 0.125,
+    "trajectory_sample_count": "max(1,(logical_batch_window_count+4)//8)",
+    "lr": 0.0003,
+    "weight_decay": 0.0001,
+    "clip_grad_norm": 5.0,
+    "teacher_weight": 0.25,
+    "trajectory_weight": 0.5,
+    "normalization_floor": 1e-06,
+    "evaluation_epochs": [
+      12,
+      16,
+      20,
+      24
+    ],
+    "K": 20,
+    "DDIM_steps": 20,
+    "proposal_eta": 0.0,
+    "checkpoint_steps": true,
+    "precision": "FP32",
+    "ranking": "minimize (max four metric ratios, mean four metric ratios, completed epoch)",
+    "retention": "keep all completed epochs; rank the four evaluated epochs by the fixed selector"
+  },
+  "full_epoch": 24,
+  "full_sha256": "0acaaf06f217558e54c64fff905eaf911407086066cf62cb09eb64c02e5d8976",
+  "full_seal_sha256": "feeaf35d18a277ba15b467dd06b39c2d90f15fa6c8288f374c9cef7ac4512771",
+  "split_sha256": "32b4e9e41b40998f0710d8e626d18bd318da141f4947b37de8d3fb882204cef4",
+  "train_windows": 5162,
+  "dev_windows": 558,
+  "dev_videos": [
+    "gates_1",
+    "gates_6",
+    "bookstore_2"
+  ],
+  "test_counts": {
+    "all": [
+      1999,
+      2829
+    ],
+    "N=1": [
+      1472,
+      1472
+    ],
+    "N=2-8": [
+      523,
+      1309
+    ],
+    "N>=9": [
+      4,
+      48
+    ]
+  },
+  "test_seeds": [
+    2035,
+    2036,
+    2037,
+    2038,
+    2039
+  ],
+  "K": 20,
+  "DDIM_steps": 20,
+  "eta": 0,
+  "precision": "FP32",
+  "interventions": {
+    "S1": "Student edge skipped; interaction=zeros_like(personal)",
+    "S2": "Independent identity-keyed query permutations before personal; same-slot edge retained",
+    "B1": "S24 ordered endpoints/noise; disable hidden += gate*physical_feedback only",
+    "B2": "S24 ordered endpoints/noise; last three blocks combined=observed only",
+    "Line": "S24 ordered endpoints; linear interpolation from last observation; final frame exact"
+  },
+  "query_salt": "sdd-component-ablation-query-input-v1",
+  "query_key": "salt, observed scene prefix and start frame, stable agent ID, source query index; SHA256 sort; N=1 identity",
+  "teacher_supervision": "Full TA/TB=.25; unchanged ground-truth and trajectory losses",
+  "initialization": "Same seed 3201 and exact Full constructor parameter draw order; no S24 warm start",
+  "retention": "Retain all 24 complete resumable epoch snapshots plus selected/best/final/last. TOP5 ranks only the four prescribed dev-evaluated epochs; no fifth evaluation or fabricated rank.",
+  "paired_difference": "variant minus Full in pixels; ddof=1 over five paired seed differences",
+  "endpoint_tolerance": {
+    "atol_m": 1e-06,
+    "rtol": 1e-06,
+    "metric_atol_px": 1e-06,
+    "metric_rtol": 1e-06
+  },
+  "gpu_policy": {
+    "max_own_workers": 2,
+    "max_global_workers": 3,
+    "minimum_free_MiB": 5000,
+    "yield_below_MiB": 2000,
+    "allocator_fraction": 0.27,
+    "OOM_recovery": "same last checkpoint, reduce own concurrency"
+  },
+  "output_scope": "One fixed component comparison, no threshold/checkpoint search beyond prescribed development selector"
+}

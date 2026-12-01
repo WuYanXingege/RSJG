@@ -116,7 +116,8 @@ def _preflight(assets, student, cache, output, identity_hash):
 def _window_goals(assets, student, index, batch, *, input_grad):
     context, features = encode_observed(assets.provider, batch)
     goals = student_endpoints(student, assets.provider, batch.observed[0], batch.semantic_maps[0],
-                              batch.valid[0], context, features, input_grad=input_grad)
+                              batch.valid[0], context, features, input_grad=input_grad,
+                              scene_id=batch.scene_ids[0], agent_ids=batch.agent_ids[0])
     return goals, window_key(assets.split, index)
 
 
@@ -262,7 +263,8 @@ def _latest(checkpoints, identity):
     return state
 
 
-def train_fold(assets, student, cache, output, *, device='cuda', should_yield=None, teachers='Full'):
+def train_fold(assets, student, cache, output, *, device='cuda', should_yield=None, teachers='Full',
+               component='Full'):
     """Train exactly one fold, preserving each complete epoch and its resume state."""
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
@@ -287,6 +289,11 @@ def train_fold(assets, student, cache, output, *, device='cuda', should_yield=No
     require(teachers in ('Full','A-only','B-only'), 'unknown teacher supervision')
     if teachers != 'Full':
         identity['teacher_supervision'] = teachers
+    require(component in ('Full','S1','S2'), 'unknown student intervention')
+    if component != 'Full':
+        from .model import QUERY_PERMUTATION_SALT
+        identity['component_intervention'] = dict(name=component,
+            query_salt=QUERY_PERMUTATION_SALT if component == 'S2' else None)
     immutable(output / 'TRAIN_IDENTITY.json', identity)
     result_path = output / 'TRAINING_RESULT.json'
     if result_path.exists():
@@ -297,7 +304,8 @@ def train_fold(assets, student, cache, output, *, device='cuda', should_yield=No
         return result
     seed_all(RECIPE['seed'])
     if student is None:
-        student = Student()
+        student = Student(component=component)
+    require(student.component == component, 'student/config intervention differs')
     student = student.to(device=device, dtype=torch.float32)
     require(all(p.requires_grad and p.dtype == torch.float32 for p in student.parameters()),
             'only the FP32 query and MLP student should be trainable')
