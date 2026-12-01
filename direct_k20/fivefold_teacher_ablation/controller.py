@@ -21,8 +21,8 @@ def cards():
     return {a.strip():int(b) for a,b in (line.split(',') for line in data.splitlines())}
 
 
-def event(kind,**kw):
-    with (ROOT_RUN/'EVENTS.jsonl').open('a') as f:f.write(json.dumps(dict(event=kind,unix=time.time(),**kw))+'\n')
+def event(event_type,**kw):
+    with (ROOT_RUN/'EVENTS.jsonl').open('a') as f:f.write(json.dumps(dict(event=event_type,unix=time.time(),**kw))+'\n')
 
 
 def task_file(fold,kind):
