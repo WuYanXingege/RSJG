@@ -1,0 +1,59 @@
+{
+  "captured_at": "2026-12-01T20:22:51.466190+08:00",
+  "controller": {
+    "phase": "running",
+    "pid": 2470288,
+    "unix": 1796127763.04727,
+    "max_own_gpu_workers": 2,
+    "active": {
+      "train:S1": {
+        "pid": 2470301,
+        "mode": "train",
+        "label": "S1",
+        "gpu": "GPU-078a9326-675c-cb94-af4a-ac46eb77c484"
+      },
+      "train:S2": {
+        "pid": 2470319,
+        "mode": "train",
+        "label": "S2",
+        "gpu": "GPU-078a9326-675c-cb94-af4a-ac46eb77c484"
+      }
+    },
+    "failed": {}
+  },
+  "training_progress_at_capture": {
+    "S1": {
+      "phase": "TRAIN_UPDATE",
+      "unix": 1796127767.9354627,
+      "fold": "sdd",
+      "epoch": 1,
+      "update": 230,
+      "windows": 3680,
+      "total": 5162,
+      "phase_ddim_calls": 0,
+      "last_batch_draws": 0,
+      "last_batch_p": 0.0,
+      "grad_norm": 4.6659440994262695,
+      "epoch_train_seconds": 265.20569149265066
+    },
+    "S2": {
+      "phase": "TRAIN_UPDATE",
+      "unix": 1796127768.0189147,
+      "fold": "sdd",
+      "epoch": 1,
+      "update": 230,
+      "windows": 3680,
+      "total": 5162,
+      "phase_ddim_calls": 0,
+      "last_batch_draws": 0,
+      "last_batch_p": 0.0,
+      "grad_norm": 6.667508125305176,
+      "epoch_train_seconds": 264.7719891532324
+    }
+  },
+  "line_predictions_sealed": true,
+  "line_DDIM_calls": 0,
+  "verified_initial_remote_sha": "5342d51fe8299f3581c86c55dedd77d1869654ba",
+  "initial_source_commit": "5342d51fe8299f3581c86c55dedd77d1869654ba",
+  "note": "Launch snapshot only; no component test scores are claimed. Controller continues through all prediction seals, scoring and final remote verification."
+}
