@@ -29,7 +29,7 @@ def setup():
     immutable(DOC/'CONFIG.json',dict(base='6b30527e7059ab002f8c35687f8f2588486a09ab',
         fixed_model='native Direct-K20 Full; no 19+1, routing, calibration or swap',frozen=frozen,
         K=20,steps=5,comparison_steps=20,eta=0,precision='FP32',seeds=list(SEEDS),training_updates=0,
-        expected_populations=w.EXPECTED,new_predict_pairs=21388,reused_5step_pairs=5347,total_5step_pairs=26735,
+        expected_populations={k:list(v) for k,v in w.EXPECTED.items()},new_predict_pairs=21388,reused_5step_pairs=5347,total_5step_pairs=26735,
         selection_history='Requested after viewing the seed2035 DDIM step test results; no new model selection.',
         manuscript='Keep original 20-step main table while this comparison runs.',
         future_barrier='All six datasets and five seeds sealed before new scoring',
