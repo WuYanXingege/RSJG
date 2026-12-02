@@ -225,20 +225,33 @@ def student_noise(window_key, agent_ids, seed, device=None):
     return noise.to(device=device)
 
 
-def decode_student(model, bridge_context, goals, noise, *, input_grad=False, checkpoint_steps=True):
-    """Reuse the native 20-step bridge and enable its endpoint gradient explicitly."""
+def decode_student(model, bridge_context, goals, noise, *, input_grad=False, checkpoint_steps=True,
+                   steps=20):
+    """Reuse the native bridge; 20 steps remains the default for existing callers."""
+    if type(steps) is not int or steps < 1:
+        raise ValueError('steps must be a positive integer')
     if goals.ndim != 3 or goals.shape[0] != K or goals.shape[-1] != 2:
         raise ValueError('expected K20 unbatched corrected goals')
     proposal = goals.unsqueeze(0)
     if noise.shape != (1, K, goals.shape[1], FRAMES, 2):
         raise ValueError('noise must match the complete K20 proposal')
-    if not input_grad:
+    if not input_grad and steps == 20:
         return decode(model, bridge_context, proposal, noise)
+    if not input_grad:
+        with torch.no_grad():
+            path, _, _ = differentiable_sample(
+                model.bridge, bridge_context, noise, steps=steps,
+                proposal_goals=proposal, proposal_eta=0.)
+        if not bool(torch.isfinite(path).all()):
+            raise FloatingPointError('nonfinite bridge trajectory')
+        torch.testing.assert_close(path[..., -1, :], proposal,
+                                   rtol=NATIVE_RTOL, atol=NATIVE_ATOL)
+        return path
     # Recompute each DDIM step during backward. Keep the map sampler installed
     # until recomputation finishes. With no gradient it returns literal native values.
     model.bridge.denoiser.map_sampler = _bridge_grid_sample
     path, _, _ = differentiable_sample(
-        model.bridge, bridge_context, noise, steps=20, checkpoint_steps=checkpoint_steps,
+        model.bridge, bridge_context, noise, steps=steps, checkpoint_steps=checkpoint_steps,
         checkpoint_blocks=False, proposal_goals=proposal, proposal_eta=0.,
     )
     if not bool(torch.isfinite(path).all()):
