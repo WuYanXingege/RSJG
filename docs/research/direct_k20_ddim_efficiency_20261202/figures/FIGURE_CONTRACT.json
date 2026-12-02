@@ -1,0 +1,23 @@
+{
+  "question": "How do reverse steps affect path accuracy and inference cost with endpoints fixed?",
+  "archetype": "quantitative grid",
+  "backend": "python",
+  "size_inches": [
+    7.2,
+    2.55
+  ],
+  "panels": [
+    "ETH/UCY equal-fold path errors relative to 20 steps",
+    "SDD path errors relative to 20 steps",
+    "Synchronized resident inference latency"
+  ],
+  "endpoints": "All windows verified; JFDE/minFDE constant, not assigned a correlation coefficient",
+  "uncertainty": "One fixed inference seed for accuracy; repeated-window timing summarized descriptively",
+  "typography": "Times New Roman; editable text, glyph floor 5pt",
+  "formats": [
+    "PDF",
+    "SVG",
+    "PNG600dpi",
+    "PPTX with vector artwork and raster fallback"
+  ]
+}
