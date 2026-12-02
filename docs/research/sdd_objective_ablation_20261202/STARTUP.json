@@ -1,0 +1,98 @@
+{
+  "status": "BOTH_TRAINING",
+  "unix": 1796188590.9403944,
+  "beijing_time": "2026-12-02T13:16:30.940394+08:00",
+  "source_commit": "c736457b419630ed589223e917f3ee3dacd49b98",
+  "controller_pid": 2505760,
+  "workers": {
+    "No-distillation": {
+      "pid": 2505771,
+      "gpu": "GPU-078a9326-675c-cb94-af4a-ac46eb77c484",
+      "first_effective_update": {
+        "phase": "TRAIN_UPDATE",
+        "unix": 1796188539.5657065,
+        "fold": "sdd",
+        "epoch": 1,
+        "update": 1,
+        "windows": 16,
+        "total": 5162,
+        "phase_ddim_calls": 0,
+        "last_batch_draws": 0,
+        "scheduled_batch_draws": 0,
+        "last_batch_p": 0.0,
+        "grad_norm": 1.5303943157196045,
+        "epoch_train_seconds": 3.527996214106679
+      },
+      "latest_update": {
+        "phase": "TRAIN_UPDATE",
+        "unix": 1796188571.1269968,
+        "fold": "sdd",
+        "epoch": 1,
+        "update": 10,
+        "windows": 160,
+        "total": 5162,
+        "phase_ddim_calls": 0,
+        "last_batch_draws": 0,
+        "scheduled_batch_draws": 0,
+        "last_batch_p": 0.0,
+        "grad_norm": 0.6803591847419739,
+        "epoch_train_seconds": 35.08187117846683
+      },
+      "initialization": {
+        "seed": 3201,
+        "student_state_sha256": "73fd0ed5fcbbe90e57fa2707a11646d86df2da2e578e08329d7989d36b6020b4",
+        "trainable_parameters": 36162,
+        "initialization": "same native constructor and seed as Full; no S24 warm start"
+      },
+      "preflight_passed": true,
+      "preflight_ddim_calls": 3,
+      "last_checkpoint_sha256": "fde0cfd6b049e3b0d4d48fbc9cf9f181346518975a5ea92ab6b80f11606fbeaa"
+    },
+    "No-trajectory": {
+      "pid": 2505785,
+      "gpu": "GPU-078a9326-675c-cb94-af4a-ac46eb77c484",
+      "first_effective_update": {
+        "phase": "TRAIN_UPDATE",
+        "unix": 1796188544.953612,
+        "fold": "sdd",
+        "epoch": 1,
+        "update": 1,
+        "windows": 16,
+        "total": 5162,
+        "phase_ddim_calls": 0,
+        "last_batch_draws": 0,
+        "scheduled_batch_draws": 0,
+        "last_batch_p": 0.0,
+        "grad_norm": 1.5483179092407227,
+        "epoch_train_seconds": 3.5211024079471827
+      },
+      "latest_update": {
+        "phase": "TRAIN_UPDATE",
+        "unix": 1796188576.245658,
+        "fold": "sdd",
+        "epoch": 1,
+        "update": 10,
+        "windows": 160,
+        "total": 5162,
+        "phase_ddim_calls": 0,
+        "last_batch_draws": 0,
+        "scheduled_batch_draws": 0,
+        "last_batch_p": 0.0,
+        "grad_norm": 0.6999303102493286,
+        "epoch_train_seconds": 34.806091310922056
+      },
+      "initialization": {
+        "seed": 3201,
+        "student_state_sha256": "73fd0ed5fcbbe90e57fa2707a11646d86df2da2e578e08329d7989d36b6020b4",
+        "trainable_parameters": 36162,
+        "initialization": "same native constructor and seed as Full; no S24 warm start"
+      },
+      "preflight_passed": true,
+      "preflight_ddim_calls": 3,
+      "last_checkpoint_sha256": "a0fe2e6457cf01567dadf482cc56e20d12acedb1630da01405b3e400ca72eae0"
+    }
+  },
+  "gpu_memory_snapshot": "GPU-078a9326-675c-cb94-af4a-ac46eb77c484, 5994, 9854",
+  "existing_ddim_worker_pid": 2502332,
+  "existing_worker_alive": true
+}
