@@ -1,0 +1,137 @@
+{
+  "passed": true,
+  "initialization_hashes": {
+    "No-distillation": "73fd0ed5fcbbe90e57fa2707a11646d86df2da2e578e08329d7989d36b6020b4",
+    "No-trajectory": "73fd0ed5fcbbe90e57fa2707a11646d86df2da2e578e08329d7989d36b6020b4"
+  },
+  "objective_weights": [
+    {
+      "variant": "No-distillation",
+      "windows": 16,
+      "people": 34,
+      "multi": 10,
+      "p": 0.125,
+      "weights": {
+        "MF": 0.014705882352941176,
+        "JF": 0.020833333333333332,
+        "TA": 0.0,
+        "TB": 0.0,
+        "MA": 0.029411764705882353,
+        "JA": 0.05
+      }
+    },
+    {
+      "variant": "No-trajectory",
+      "windows": 16,
+      "people": 34,
+      "multi": 10,
+      "p": 0.125,
+      "weights": {
+        "MF": 0.014705882352941176,
+        "JF": 0.020833333333333332,
+        "TA": 0.0001838235294117647,
+        "TB": 0.0004166666666666667,
+        "MA": 0.0,
+        "JA": 0.0
+      }
+    },
+    {
+      "variant": "No-distillation",
+      "windows": 10,
+      "people": 17,
+      "multi": 4,
+      "p": 0.1,
+      "weights": {
+        "MF": 0.029411764705882353,
+        "JF": 0.03333333333333333,
+        "TA": 0.0,
+        "TB": 0.0,
+        "MA": 0.07352941176470587,
+        "JA": 0.1
+      }
+    },
+    {
+      "variant": "No-trajectory",
+      "windows": 10,
+      "people": 17,
+      "multi": 4,
+      "p": 0.1,
+      "weights": {
+        "MF": 0.029411764705882353,
+        "JF": 0.03333333333333333,
+        "TA": 0.0003676470588235294,
+        "TB": 0.0010416666666666667,
+        "MA": 0.0,
+        "JA": 0.0
+      }
+    },
+    {
+      "variant": "No-distillation",
+      "windows": 16,
+      "people": 16,
+      "multi": 0,
+      "p": 0.125,
+      "weights": {
+        "MF": 0.03125,
+        "JF": 0.020833333333333332,
+        "TA": 0.0,
+        "TB": 0.0,
+        "MA": 0.0625,
+        "JA": 0.05
+      }
+    },
+    {
+      "variant": "No-trajectory",
+      "windows": 16,
+      "people": 16,
+      "multi": 0,
+      "p": 0.125,
+      "weights": {
+        "MF": 0.03125,
+        "JF": 0.020833333333333332,
+        "TA": 0.000390625,
+        "TB": 0.0,
+        "MA": 0.0,
+        "JA": 0.0
+      }
+    },
+    {
+      "variant": "No-distillation",
+      "windows": 16,
+      "people": 34,
+      "multi": 10,
+      "p": 0.0,
+      "weights": {
+        "MF": 0.014705882352941176,
+        "JF": 0.020833333333333332,
+        "TA": 0.0,
+        "TB": 0.0,
+        "MA": 0.0,
+        "JA": 0.0
+      }
+    },
+    {
+      "variant": "No-trajectory",
+      "windows": 16,
+      "people": 34,
+      "multi": 10,
+      "p": 0.0,
+      "weights": {
+        "MF": 0.014705882352941176,
+        "JF": 0.020833333333333332,
+        "TA": 0.0001838235294117647,
+        "TB": 0.0004166666666666667,
+        "MA": 0.0,
+        "JA": 0.0
+      }
+    }
+  ],
+  "unchanged_full_normalization": true,
+  "disabled_term_gradient_exact_zero": true,
+  "retained_complete_epochs": 24,
+  "ranked_scheduled_epochs": 4,
+  "recovered_epoch": 24,
+  "atomic_checkpoint_writer": true,
+  "all_epoch_snapshots_preserved": true,
+  "training_updates": 0
+}

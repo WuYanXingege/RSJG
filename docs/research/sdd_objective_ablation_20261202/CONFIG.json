@@ -1,0 +1,146 @@
+{
+  "base": "df2aced6b264dba83eb84aea3acf1ce783cf0af1",
+  "branch": "experiment/sdd-direct-k20-objective-ablation-20261202",
+  "variants": [
+    "No-distillation",
+    "No-trajectory"
+  ],
+  "baseline": "Full S24, no warm start",
+  "full_sha256": "0acaaf06f217558e54c64fff905eaf911407086066cf62cb09eb64c02e5d8976",
+  "split_sha256": "32b4e9e41b40998f0710d8e626d18bd318da141f4947b37de8d3fb882204cef4",
+  "train_windows": 5162,
+  "development_windows": 558,
+  "train_videos": 27,
+  "development_videos": [
+    "gates_1",
+    "gates_6",
+    "bookstore_2"
+  ],
+  "recipe": {
+    "seed": 3201,
+    "train_bridge_seed": 3201,
+    "development_seed": 2035,
+    "epochs": 24,
+    "logical_windows": 16,
+    "end_only_epochs": 12,
+    "trajectory_sample_fraction": 0.125,
+    "trajectory_sample_count": "max(1,(logical_batch_window_count+4)//8)",
+    "lr": 0.0003,
+    "weight_decay": 0.0001,
+    "clip_grad_norm": 5.0,
+    "teacher_weight": 0.25,
+    "trajectory_weight": 0.5,
+    "normalization_floor": 1e-06,
+    "evaluation_epochs": [
+      12,
+      16,
+      20,
+      24
+    ],
+    "K": 20,
+    "DDIM_steps": 20,
+    "proposal_eta": 0.0,
+    "checkpoint_steps": true,
+    "precision": "FP32",
+    "ranking": "minimize (max four metric ratios, mean four metric ratios, completed epoch)",
+    "retention": "keep all completed epochs; rank the four evaluated epochs by the fixed selector"
+  },
+  "effective_options": {
+    "No-distillation": {
+      "teachers": "None",
+      "trajectory_supervision": true
+    },
+    "No-trajectory": {
+      "teachers": "Full",
+      "trajectory_supervision": false
+    }
+  },
+  "train_seed": 3201,
+  "evaluation_epochs": [
+    12,
+    16,
+    20,
+    24
+  ],
+  "development_seed": 2035,
+  "test_seeds": [
+    2035,
+    2036,
+    2037,
+    2038,
+    2039
+  ],
+  "test_windows": 1999,
+  "test_people": 2829,
+  "training_runs": 2,
+  "trainable_parameters": 36162,
+  "frozen_upstream": {
+    "fold": "sdd",
+    "upstream_sha256": "beb7c1b401cd1ee261049e9fedbd5c2173c6b34dbf8222884af23bee0e220203",
+    "B_result_sha256": "47846dd663a137bed4e5d5cbf767e0dafa7846cc342cb9775861690f0c1ffd9b",
+    "A_sha256": "59e9f17955617cd97f8fc7802b0456368682519097f6f4ec088cd24837cfc92d",
+    "B_sha256": "e4e09005fbc27f3ac0371016eb482efc5faaf84bb18bd099272c635c46e3fd93",
+    "A_epoch": 9,
+    "B_epoch": 24,
+    "provider": [
+      {
+        "stage": "density",
+        "epoch": 58,
+        "sha256": "d2bd5c11412fa6dbd32269d199dc0ed5af29523f85caf81e290ab4988f58ac39"
+      },
+      {
+        "stage": "head",
+        "epoch": 2,
+        "sha256": "ec7f011d7526d0ece1f936f516c7d88147b9db3e21ea4de66eab54d2db15f448"
+      }
+    ]
+  },
+  "teacher_cache": {
+    "teacher_identity": {
+      "fold": "sdd",
+      "upstream_sha256": "beb7c1b401cd1ee261049e9fedbd5c2173c6b34dbf8222884af23bee0e220203",
+      "B_result_sha256": "47846dd663a137bed4e5d5cbf767e0dafa7846cc342cb9775861690f0c1ffd9b",
+      "A_sha256": "59e9f17955617cd97f8fc7802b0456368682519097f6f4ec088cd24837cfc92d",
+      "B_sha256": "e4e09005fbc27f3ac0371016eb482efc5faaf84bb18bd099272c635c46e3fd93",
+      "A_epoch": 9,
+      "B_epoch": 24,
+      "provider": [
+        {
+          "stage": "density",
+          "epoch": 58,
+          "sha256": "d2bd5c11412fa6dbd32269d199dc0ed5af29523f85caf81e290ab4988f58ac39"
+        },
+        {
+          "stage": "head",
+          "epoch": 2,
+          "sha256": "ec7f011d7526d0ece1f936f516c7d88147b9db3e21ea4de66eab54d2db15f448"
+        }
+      ]
+    },
+    "teachers_manifest_sha256": "6c9e7cba2e355e1a1138e14c3ede06d8fe845de2d67d53dea64d2b345262ad2e",
+    "scale_receipt_sha256": "994556f63e05f307c0b68e8d1a5f462b42f4b308719c2cf05361e93408aa0a70",
+    "train_member_count": 5162,
+    "scale_member_count": 256,
+    "scale_members_sha256": "d811e3f73355fb6fcd86367904e1ace384227e6a2075fc50c91c09d8ad1e8f65",
+    "scales": {
+      "JADE": 0.3625599782972131,
+      "JFDE": 0.5668821898007081,
+      "minADE": 0.33367597243991665,
+      "minFDE": 0.5196149510237297
+    }
+  },
+  "trajectory_rng": "consume identical native draws in both variants; No-trajectory executes zero training-loss DDIM calls",
+  "preflight": "same native real-window gradient probe, zero optimizer updates; counted separately",
+  "retention": "Retain every completed epoch (all 24) plus selected/best/final/last. TOP5 uses only original scheduled dev scores: at most four ranked epochs; other snapshots remain unranked and retained. No fabricated fifth score, no deletion.",
+  "gpu_policy": {
+    "max_own_workers": 2,
+    "max_global_gpu_workers": 3,
+    "minimum_free_MiB": 5000,
+    "yield_below_MiB": 1800,
+    "allocator_fraction_parallel": 0.27,
+    "allocator_fraction_after_OOM": 0.4,
+    "protection": "only yield this experiment workers; existing DDIM job untouched"
+  },
+  "selection": "minimize max four pixel-error ratios to B, then mean ratios, then earlier epoch",
+  "test_barrier": "both variants selected/frozen before test export; all predictions sealed before scoring"
+}

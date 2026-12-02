@@ -133,6 +133,26 @@ def _epoch_sample_count(batch_windows):
     return max(1, (batch_windows + 4) // 8)
 
 
+def _objective_weights(scales, n_agents, n_windows, n_multi, probability,
+                       *, teachers='Full', trajectory_supervision=True):
+    """Toggle losses only; retain native logical-batch denominators."""
+    require(teachers in ('Full', 'A-only', 'B-only', 'None'), 'unknown teacher supervision')
+    w = dict(
+        MF=1/(n_agents*scales['minFDE']), JF=1/(n_windows*scales['JFDE']),
+        TA=RECIPE['teacher_weight']/(20*n_agents*scales['minFDE']),
+        TB=RECIPE['teacher_weight']/(20*n_multi*scales['JFDE']) if n_multi else 0.,
+        MA=RECIPE['trajectory_weight']/(probability*n_agents*scales['minADE']) if probability else 0.,
+        JA=RECIPE['trajectory_weight']/(probability*n_windows*scales['JADE']) if probability else 0.,
+    )
+    if teachers in ('A-only', 'None'):
+        w['TB'] = 0.
+    if teachers in ('B-only', 'None'):
+        w['TA'] = 0.
+    if not trajectory_supervision:
+        w['MA'] = w['JA'] = 0.
+    return w
+
+
 def _train_microbatch(assets, student, cache, index, selected, weights):
     batch = assets.batch(index, 'train', truth=True)
     n = len(assets.split['members'][index]['agent_ids'])
@@ -264,7 +284,7 @@ def _latest(checkpoints, identity):
 
 
 def train_fold(assets, student, cache, output, *, device='cuda', should_yield=None, teachers='Full',
-               component='Full'):
+               component='Full', trajectory_supervision=True):
     """Train exactly one fold, preserving each complete epoch and its resume state."""
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
@@ -286,9 +306,11 @@ def train_fold(assets, student, cache, output, *, device='cuda', should_yield=No
                     frozen=frozen, scales_m=scales)
     reference_unit = 'px' if 'scale_m_per_px' in assets.split['members'][indices[0]] else 'm'
     identity['development_B_' + reference_unit] = references
-    require(teachers in ('Full','A-only','B-only'), 'unknown teacher supervision')
+    require(teachers in ('Full','A-only','B-only','None'), 'unknown teacher supervision')
     if teachers != 'Full':
         identity['teacher_supervision'] = teachers
+    if not trajectory_supervision:
+        identity['trajectory_supervision'] = False
     require(component in ('Full','S1','S2'), 'unknown student intervention')
     if component != 'Full':
         from .model import QUERY_PERMUTATION_SALT
@@ -307,6 +329,9 @@ def train_fold(assets, student, cache, output, *, device='cuda', should_yield=No
         student = Student(component=component)
     require(student.component == component, 'student/config intervention differs')
     student = student.to(device=device, dtype=torch.float32)
+    immutable(output / 'INITIALIZATION.json', dict(seed=RECIPE['seed'],
+        student_state_sha256=state_hash(student),trainable_parameters=sum(p.numel() for p in student.parameters()),
+        initialization='same native constructor and seed as Full; no S24 warm start'))
     require(all(p.requires_grad and p.dtype == torch.float32 for p in student.parameters()),
             'only the FP32 query and MLP student should be trainable')
     loader = torch.Generator().manual_seed(RECIPE['seed'])
@@ -354,21 +379,15 @@ def train_fold(assets, student, cache, output, *, device='cuda', should_yield=No
             sample_count = _epoch_sample_count(n_windows) if epoch > RECIPE['end_only_epochs'] else 0
             selected = set(torch.randperm(n_windows, generator=sampler)[:sample_count].tolist()) if sample_count else set()
             probability = sample_count / n_windows
-            w = dict(
-                MF=1/(n_agents*scales['minFDE']), JF=1/(n_windows*scales['JFDE']),
-                TA=RECIPE['teacher_weight']/(20*n_agents*scales['minFDE']),
-                TB=RECIPE['teacher_weight']/(20*n_multi*scales['JFDE']) if n_multi else 0.,
-                MA=RECIPE['trajectory_weight']/(probability*n_agents*scales['minADE']) if sample_count else 0.,
-                JA=RECIPE['trajectory_weight']/(probability*n_windows*scales['JADE']) if sample_count else 0.,
-            )
-            if teachers == 'A-only':
-                w['TB'] = 0.
-            elif teachers == 'B-only':
-                w['TA'] = 0.
+            # Advance the same native sampling RNG even for the disabled loss.
+            active_selected = selected if trajectory_supervision else set()
+            actual_draws = len(active_selected)
+            w = _objective_weights(scales,n_agents,n_windows,n_multi,probability,
+                                   teachers=teachers,trajectory_supervision=trajectory_supervision)
             optimizer.zero_grad(set_to_none=True)
             batch_values = torch.zeros(len(value_names), device=device, dtype=torch.float64)
             for pos, index in enumerate(batch_indices):
-                batch_values += _train_microbatch(assets, student, cache, index, pos in selected, w)
+                batch_values += _train_microbatch(assets, student, cache, index, pos in active_selected, w)
             gradient = torch.nn.utils.clip_grad_norm_(student.parameters(), RECIPE['clip_grad_norm'],
                                                       error_if_nonfinite=True)
             optimizer.step()
@@ -381,8 +400,8 @@ def train_fold(assets, student, cache, output, *, device='cuda', should_yield=No
             for name, value in zip(value_names, values):
                 sums[name] += value
             additions = dict(windows=n_windows, agents=n_agents, multi=n_multi, updates=1,
-                             ddim_calls=sample_count, drawn_agents=sum(counts[batch_indices[p]] for p in selected))
-            if sample_count:
+                             ddim_calls=actual_draws, drawn_agents=sum(counts[batch_indices[p]] for p in active_selected))
+            if actual_draws:
                 additions.update(weighted_ma=values[4]/probability, weighted_ja=values[5]/probability)
             for name, value in additions.items():
                 sums[name] += value
@@ -392,7 +411,8 @@ def train_fold(assets, student, cache, output, *, device='cuda', should_yield=No
                 persist(checkpoints / 'last.pt')
                 _progress(output, 'TRAIN_UPDATE', fold=assets.fold, epoch=epoch, update=state['update'],
                           windows=state['cursor'], total=len(indices), phase_ddim_calls=sums['ddim_calls'],
-                          last_batch_draws=sample_count, last_batch_p=probability, grad_norm=float(gradient),
+                          last_batch_draws=actual_draws, scheduled_batch_draws=sample_count,
+                          last_batch_p=probability, grad_norm=float(gradient),
                           epoch_train_seconds=state['epoch_seconds'])
             if pause:
                 return None

@@ -106,7 +106,7 @@ def predictions(path,row):
 
 
 @torch.no_grad()
-def export():
+def export(should_yield=None):
     selected=freeze()
     assets=student.load()
     students={}
@@ -123,6 +123,8 @@ def export():
     rows=[]
     for seed in SEEDS:
         for ordinal,idx in enumerate(assets.split[evaluation.TEST+'_indices']):
+            if should_yield and should_yield():
+                return False
             full=fullrows[seed,ordinal]
             key=window_key(assets.split,idx)
             member=assets.split['members'][idx]
@@ -145,10 +147,13 @@ def export():
                 row['sha256']=digest(path)
                 write(side,row)
             rows.append(row)
+            if should_yield and (ordinal % 25 == 0 or ordinal == 1998):
+                write(TEST/'PROGRESS.json',dict(seed=seed,completed_pairs=len(rows),total_pairs=9995))
     require(len(rows)==9995,'partial export')
     for row in rows:
         predictions(TEST/row['file'],row)
     immutable(TEST/'SEALED.json',dict(rows=rows,freeze_sha256=freeze_sha,full_seal_sha256=digest(FTEST/'SEALED.json')))
+    return True
 
 
 def score():
