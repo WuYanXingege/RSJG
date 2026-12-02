@@ -1,0 +1,213 @@
+{
+  "fold": "eth",
+  "base_commit": "caf2c72d23fdf20a823adb1705447bc5627d5151",
+  "standard_commit": "03849f58392865ccad823e4cb0b58e3ef0778132",
+  "full_checkpoint_epoch": 24,
+  "full_checkpoint_sha256": "40375f4e25e2aec1b61951e1f86ea9a25cb5e974baa61c51546b17c081988a13",
+  "full_candidates": "native learned K20; no CV, 19+1 mixture, or routing",
+  "upstream": {
+    "A_epoch": 16,
+    "A_sha256": "c0d664bb3d7bde2a5b91428dd5ed4ddb8d31dd5a48291837391f6a85bad88473",
+    "B_epoch": 30,
+    "B_sha256": "778b1d1c209c75f06c9a8a7c63ff8a62f08958968c5263f144dc0f1586df9cb1",
+    "provider": [
+      {
+        "stage": "density",
+        "epoch": 61,
+        "sha256": "41e2d31f678b9820bc562343a0f381b45eeec219ab5370337d64cac2130db815"
+      },
+      {
+        "stage": "head",
+        "epoch": 19,
+        "sha256": "dcb66b1e6a1eedac19b345ff820816e99e452f53978c0ce7daf7d4c0e3c90ae6"
+      }
+    ],
+    "upstream_manifest_sha256": "38c932be53f10931e2e9ef723d117dc79d9f664ba200879b8443bb9b18a63b9b",
+    "B_manifest_sha256": "63187d590d8daa49ba921f9a228137edacf077319636b4f8dded5b309350cafd",
+    "train_bank_sha256": "d78eaebecef2636a82a736ea9071a3f800635852844f4be78431b2b797efb2d1",
+    "fold": "eth",
+    "source_report_commit": "3296fc5968463ed14bf43265c064b3856d55ed30",
+    "historical": {
+      "score_receipt_sha256": "601d80ee406eb01e77e173991cef9f56a296736954b47cb85895bb0a2bbcc53d",
+      "prediction_seal_sha256": "d8e9c12273536e2cc134932c84936e9f45ad09a0faa4f6476ccb9ba1d95110ea",
+      "heldout_members_sha256": "62fccf47b848830f8a7ca367a7e889a367e093e7e39832600169136f9f452f77",
+      "tables": {
+        "PER_SEED.csv": "6bf24631eeb6b1a04d71f19630315eb63b3df387f0d5218d4af20a88bd94502b",
+        "PER_WINDOW.csv": "c417de96dc6e5cf3d5cd109afa22ff59468ea28843ce054dfdbfc54204629cab"
+      }
+    },
+    "split_sha256": "3d781fb113daaca7b08ea6dcac43a1dc522df3e0542b80abcdf603e619e2a28c",
+    "dev_B_seed": 2035,
+    "dev_B": {
+      "JADE": 0.3339318381838429,
+      "JFDE": 0.6667575974418085,
+      "minADE": 0.23529586364002916,
+      "minFDE": 0.4268962570869953
+    }
+  },
+  "teacher_cache": {
+    "teacher_identity": {
+      "A_epoch": 16,
+      "A_sha256": "c0d664bb3d7bde2a5b91428dd5ed4ddb8d31dd5a48291837391f6a85bad88473",
+      "B_epoch": 30,
+      "B_sha256": "778b1d1c209c75f06c9a8a7c63ff8a62f08958968c5263f144dc0f1586df9cb1",
+      "provider": [
+        {
+          "stage": "density",
+          "epoch": 61,
+          "sha256": "41e2d31f678b9820bc562343a0f381b45eeec219ab5370337d64cac2130db815"
+        },
+        {
+          "stage": "head",
+          "epoch": 19,
+          "sha256": "dcb66b1e6a1eedac19b345ff820816e99e452f53978c0ce7daf7d4c0e3c90ae6"
+        }
+      ],
+      "upstream_manifest_sha256": "38c932be53f10931e2e9ef723d117dc79d9f664ba200879b8443bb9b18a63b9b",
+      "B_manifest_sha256": "63187d590d8daa49ba921f9a228137edacf077319636b4f8dded5b309350cafd",
+      "train_bank_sha256": "d78eaebecef2636a82a736ea9071a3f800635852844f4be78431b2b797efb2d1",
+      "fold": "eth",
+      "source_report_commit": "3296fc5968463ed14bf43265c064b3856d55ed30",
+      "historical": {
+        "score_receipt_sha256": "601d80ee406eb01e77e173991cef9f56a296736954b47cb85895bb0a2bbcc53d",
+        "prediction_seal_sha256": "d8e9c12273536e2cc134932c84936e9f45ad09a0faa4f6476ccb9ba1d95110ea",
+        "heldout_members_sha256": "62fccf47b848830f8a7ca367a7e889a367e093e7e39832600169136f9f452f77",
+        "tables": {
+          "PER_SEED.csv": "6bf24631eeb6b1a04d71f19630315eb63b3df387f0d5218d4af20a88bd94502b",
+          "PER_WINDOW.csv": "c417de96dc6e5cf3d5cd109afa22ff59468ea28843ce054dfdbfc54204629cab"
+        }
+      },
+      "split_sha256": "3d781fb113daaca7b08ea6dcac43a1dc522df3e0542b80abcdf603e619e2a28c",
+      "dev_B_seed": 2035,
+      "dev_B": {
+        "JADE": 0.3339318381838429,
+        "JFDE": 0.6667575974418085,
+        "minADE": 0.23529586364002916,
+        "minFDE": 0.4268962570869953
+      }
+    },
+    "teachers_manifest_sha256": "8fb2fb206a0c21d0dea5ba3b585a00eed7d93bde7fc1db5135a56fb2f2e463aa",
+    "scale_receipt_sha256": "325ef936992a1aff2778092cd1a726c212a1a90eac9da1b12ac483ef4324afa8",
+    "train_member_count": 3283,
+    "scale_member_count": 256,
+    "scale_members_sha256": "18dee7295f6331781abcb50560ebf85abdd582a00a471aecc19976f6d0267c60",
+    "scales": {
+      "JADE": 0.31699988083528297,
+      "JFDE": 0.6186479300959036,
+      "minADE": 0.22848017193775122,
+      "minFDE": 0.38406890066122734
+    }
+  },
+  "standard_recipe": {
+    "seed": 3201,
+    "train_bridge_seed": 3201,
+    "development_seed": 2035,
+    "epochs": 24,
+    "logical_windows": 16,
+    "end_only_epochs": 12,
+    "trajectory_sample_fraction": 0.125,
+    "trajectory_sample_count": "max(1,(logical_batch_window_count+4)//8)",
+    "lr": 0.0003,
+    "weight_decay": 0.0001,
+    "clip_grad_norm": 5.0,
+    "teacher_weight": 0.25,
+    "trajectory_weight": 0.5,
+    "normalization_floor": 1e-06,
+    "evaluation_epochs": [
+      12,
+      16,
+      20,
+      24
+    ],
+    "K": 20,
+    "DDIM_steps": 20,
+    "proposal_eta": 0.0,
+    "checkpoint_steps": true,
+    "precision": "FP32",
+    "ranking": "minimize (max four metric ratios, mean four metric ratios, completed epoch)",
+    "retention": "keep all completed epochs; rank the four evaluated epochs by the fixed selector"
+  },
+  "objective_options": {
+    "No-distillation": {
+      "teachers": "None",
+      "trajectory_supervision": true
+    },
+    "No-trajectory": {
+      "teachers": "Full",
+      "trajectory_supervision": false
+    }
+  },
+  "teacher_coefficients": {
+    "No-distillation": [
+      0,
+      0
+    ],
+    "No-trajectory": [
+      0.25,
+      0.25
+    ],
+    "Full": [
+      0.25,
+      0.25
+    ]
+  },
+  "trajectory_coefficients": {
+    "No-distillation": 0.5,
+    "No-trajectory": 0,
+    "Full": 0.5
+  },
+  "endpoint_truth_supervision": "unchanged in both variants and both training phases",
+  "normalization": "unchanged: TA/(20*people*BminFDE); TB/(20*multi_windows*BJFDE); joint window-equal and marginal person-weighted",
+  "singletons": "TB skipped; endpoint truth retained; trajectory term follows the declared objective option",
+  "train_seed": 3201,
+  "dev_seed": 2035,
+  "test_seeds": [
+    2035,
+    2036,
+    2037,
+    2038,
+    2039
+  ],
+  "K": 20,
+  "epochs": 24,
+  "selection": "minimum(maximum B-normalized dev ratio, mean ratio, epoch), only epochs 12/16/20/24",
+  "groups": {
+    "all": {
+      "windows": 253,
+      "people": 364
+    },
+    "single": {
+      "windows": 183,
+      "people": 183
+    },
+    "multi": {
+      "windows": 70,
+      "people": 181
+    },
+    "N_2_8": {
+      "windows": 70,
+      "people": 181
+    },
+    "N_ge_9": {
+      "windows": 0,
+      "people": 0
+    }
+  },
+  "retention": "All 24 complete resumable epoch snapshots plus selected/best/final/last. TOP5 uses only the four prescribed validation epochs; no fifth validated snapshot is invented.",
+  "decomposition": "L=window mean of per-person minimum FDE, G=JFDE-L; both window-equal",
+  "gpu_policy": {
+    "visible_devices": "0",
+    "host_gpu_count": 1,
+    "host_total_MiB": 16303,
+    "host_available_MiB_at_plan": 14987,
+    "target_workers_per_gpu": 2,
+    "max_workers_per_gpu": 2,
+    "memory_fraction": 0.4,
+    "start_min_free_MiB": 6500,
+    "yield_min_free_MiB": 1800,
+    "oom_policy": "save recoverable state where available; downgrade to one worker before retry",
+    "protect_existing_tasks": true
+  },
+  "training_runs_allowed_total": 10,
+  "training_runs_allowed_this_fold": 2
+}

@@ -1,0 +1,157 @@
+{
+  "passed": true,
+  "objective_weights": [
+    {
+      "variant": "No-distillation",
+      "windows": 16,
+      "people": 34,
+      "multi": 10,
+      "probability": 0.125,
+      "weights": {
+        "MF": 0.014705882352941176,
+        "JF": 0.020833333333333332,
+        "TA": 0.0,
+        "TB": 0.0,
+        "MA": 0.029411764705882353,
+        "JA": 0.05
+      }
+    },
+    {
+      "variant": "No-trajectory",
+      "windows": 16,
+      "people": 34,
+      "multi": 10,
+      "probability": 0.125,
+      "weights": {
+        "MF": 0.014705882352941176,
+        "JF": 0.020833333333333332,
+        "TA": 0.0001838235294117647,
+        "TB": 0.0004166666666666667,
+        "MA": 0.0,
+        "JA": 0.0
+      }
+    },
+    {
+      "variant": "No-distillation",
+      "windows": 1,
+      "people": 2,
+      "multi": 1,
+      "probability": 1.0,
+      "weights": {
+        "MF": 0.25,
+        "JF": 0.3333333333333333,
+        "TA": 0.0,
+        "TB": 0.0,
+        "MA": 0.0625,
+        "JA": 0.1
+      }
+    },
+    {
+      "variant": "No-trajectory",
+      "windows": 1,
+      "people": 2,
+      "multi": 1,
+      "probability": 1.0,
+      "weights": {
+        "MF": 0.25,
+        "JF": 0.3333333333333333,
+        "TA": 0.003125,
+        "TB": 0.004166666666666667,
+        "MA": 0.0,
+        "JA": 0.0
+      }
+    },
+    {
+      "variant": "No-distillation",
+      "windows": 16,
+      "people": 16,
+      "multi": 0,
+      "probability": 0.125,
+      "weights": {
+        "MF": 0.03125,
+        "JF": 0.020833333333333332,
+        "TA": 0.0,
+        "TB": 0.0,
+        "MA": 0.0625,
+        "JA": 0.05
+      }
+    },
+    {
+      "variant": "No-trajectory",
+      "windows": 16,
+      "people": 16,
+      "multi": 0,
+      "probability": 0.125,
+      "weights": {
+        "MF": 0.03125,
+        "JF": 0.020833333333333332,
+        "TA": 0.000390625,
+        "TB": 0.0,
+        "MA": 0.0,
+        "JA": 0.0
+      }
+    },
+    {
+      "variant": "No-distillation",
+      "windows": 16,
+      "people": 34,
+      "multi": 10,
+      "probability": 0.0,
+      "weights": {
+        "MF": 0.014705882352941176,
+        "JF": 0.020833333333333332,
+        "TA": 0.0,
+        "TB": 0.0,
+        "MA": 0.0,
+        "JA": 0.0
+      }
+    },
+    {
+      "variant": "No-trajectory",
+      "windows": 16,
+      "people": 34,
+      "multi": 10,
+      "probability": 0.0,
+      "weights": {
+        "MF": 0.014705882352941176,
+        "JF": 0.020833333333333332,
+        "TA": 0.0001838235294117647,
+        "TB": 0.0004166666666666667,
+        "MA": 0.0,
+        "JA": 0.0
+      }
+    }
+  ],
+  "identical_native_initialization": {
+    "Full": "73fd0ed5fcbbe90e57fa2707a11646d86df2da2e578e08329d7989d36b6020b4",
+    "No-distillation": "73fd0ed5fcbbe90e57fa2707a11646d86df2da2e578e08329d7989d36b6020b4",
+    "No-trajectory": "73fd0ed5fcbbe90e57fa2707a11646d86df2da2e578e08329d7989d36b6020b4"
+  },
+  "unchanged_full_normalization": true,
+  "disabled_term_gradient_exact_zero": true,
+  "native_trajectory_sampler_rng_preserved": true,
+  "synthetic_native_train_fold_recovery": {
+    "Full": {
+      "exact_update_resume": true,
+      "exact_partial_development_resume": true,
+      "completed_epochs": 24,
+      "updates": 48,
+      "ranked_epochs": 4
+    },
+    "No-distillation": {
+      "exact_update_resume": true,
+      "exact_partial_development_resume": true,
+      "completed_epochs": 24,
+      "updates": 48,
+      "ranked_epochs": 4
+    },
+    "No-trajectory": {
+      "exact_update_resume": true,
+      "exact_partial_development_resume": true,
+      "completed_epochs": 24,
+      "updates": 48,
+      "ranked_epochs": 4
+    }
+  },
+  "research_training_updates": 0
+}

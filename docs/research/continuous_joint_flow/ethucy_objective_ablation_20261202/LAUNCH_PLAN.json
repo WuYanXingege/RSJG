@@ -1,0 +1,38 @@
+{
+  "status": "ready_to_launch",
+  "created_at": "2026-12-02T23:10:27.737075+08:00",
+  "branch": "experiment/ethucy-objective-ablation-20261202",
+  "folds": [
+    "eth",
+    "hotel",
+    "univ",
+    "zara1",
+    "zara2"
+  ],
+  "options": {
+    "No-distillation": {
+      "teachers": "None",
+      "trajectory_supervision": true
+    },
+    "No-trajectory": {
+      "teachers": "Full",
+      "trajectory_supervision": false
+    }
+  },
+  "new_training_runs": 10,
+  "initial_parallel_gpu_workers": 2,
+  "estimated_wall_hours": [
+    18,
+    26
+  ],
+  "cpu_audits_passed": [
+    "eth",
+    "hotel",
+    "univ",
+    "zara1",
+    "zara2"
+  ],
+  "gpu_uuid": "GPU-078a9326-675c-cb94-af4a-ac46eb77c484",
+  "no_external_gpu_trainers_at_check": true,
+  "code_and_recipe_locked_before_launch": true
+}
