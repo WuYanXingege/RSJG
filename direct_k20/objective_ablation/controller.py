@@ -37,9 +37,9 @@ def residents():
     return result
 
 
-def event(kind, **kw):
+def event(event_type, **kw):
     with (ROOT_RUN / 'EVENTS.jsonl').open('a') as stream:
-        stream.write(json.dumps(dict(event=kind, unix=time.time(), **kw)) + '\n')
+        stream.write(json.dumps(dict(event=event_type, unix=time.time(), **kw)) + '\n')
 
 
 def folder(fold, kind):
