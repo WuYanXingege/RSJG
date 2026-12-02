@@ -1,0 +1,81 @@
+{
+  "base": "6b30527e7059ab002f8c35687f8f2588486a09ab",
+  "folds": [
+    "eth",
+    "hotel",
+    "zara1",
+    "zara2",
+    "sdd",
+    "univ"
+  ],
+  "split": "heldout_confirmation",
+  "seed": 2038,
+  "K": 20,
+  "steps": [
+    5,
+    20
+  ],
+  "eta": 0,
+  "precision": "FP32",
+  "training_updates": 0,
+  "model": "native Direct-K20 Full; original development-selected weights",
+  "expected_counts": {
+    "eth": [
+      253,
+      364
+    ],
+    "hotel": [
+      445,
+      1197
+    ],
+    "zara1": [
+      705,
+      2356
+    ],
+    "zara2": [
+      998,
+      5910
+    ],
+    "sdd": [
+      1999,
+      2829
+    ],
+    "univ": [
+      947,
+      24334
+    ]
+  },
+  "baseline_steps": 20,
+  "baseline": "verified sealed native predictions",
+  "fixed": "ordered endpoints, agent order, observed inputs, initial bridge noise",
+  "schedule": "uniform native continuous time t=i/steps",
+  "scope": "Post-hoc five-seed confirmation requested after viewing seed2035 step sweep; native weights fixed, 5 versus 20 steps",
+  "benchmark": {
+    "samples_per_nonempty_N_group": 4,
+    "include_maximum_N": true,
+    "repetitions": 5,
+    "warmups_per_condition": 2,
+    "batch_windows": 1,
+    "conditions": [
+      "Direct-K20@5",
+      "Direct-K20@10",
+      "Direct-K20@20",
+      "Direct-K20@40",
+      "B@20"
+    ],
+    "scope": "resident GPU observations/maps to K20 complete paths; includes keyed noise; excludes IO, H2D, loading",
+    "synchronization": "CUDA synchronize at timing boundaries",
+    "condition_order": "rotate by repetition; single GPU worker"
+  },
+  "metrics": {
+    "joint": "equal windows",
+    "marginal": "valid-agent weighted",
+    "ethucy": "metres; equal-fold summary",
+    "sdd": "per-video pixel conversion before aggregation"
+  },
+  "tolerance": {
+    "atol": 1e-06,
+    "rtol": 1e-06
+  },
+  "predictions_sealed_before_truth": true
+}
