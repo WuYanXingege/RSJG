@@ -99,7 +99,8 @@ def main():
     sha=call(['git','rev-parse','HEAD']).stdout.strip()
     status=dict(status='ARCHIVED',local_sha=sha,remote_sha=None)
     if args.push:
-        remote='ssh://git@ssh.github.com:443/WuYanXingege/RSJG.git'
+        os.environ['GIT_SSH_COMMAND']='ssh -p 443 -o Hostname=ssh.github.com -o HostKeyAlias=github.com -o BatchMode=yes -o ConnectTimeout=20'
+        remote='git@github.com:WuYanXingege/RSJG.git'
         call(['git','push',remote,f'HEAD:refs/heads/{BRANCH}'])
         remote_sha=call(['git','ls-remote',remote,f'refs/heads/{BRANCH}']).stdout.split()[0]
         assert remote_sha==sha
