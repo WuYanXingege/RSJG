@@ -1,0 +1,47 @@
+{
+  "global_seal_sha256": "667ee872958b9e5457b6300f2d058084016f9e57005a024db31ce3f7c7a58912",
+  "freeze_sha256": "f25d8ab87b81aecf2da1a5af0df5ed67539da5bdd98e92550b4023f6861b8616",
+  "seal_unix": 1796283888.8637106,
+  "first_new_test_truth_unix": 1796283888.8639367,
+  "prediction_seals": {
+    "No-distillation": {
+      "fold": "zara2",
+      "sha256": "1fdbc242c3c9abdc983821d4bcd9e045af268ead652ad05241b4e0e6be0dedb6",
+      "pairs": 4990,
+      "max_seed_endpoint_displacement_m": 0.0
+    },
+    "No-trajectory": {
+      "fold": "zara2",
+      "sha256": "deec0eaf175c553448e30a327f04f30345e7122bce054cefc7c0a2a7cfa54239",
+      "pairs": 4990,
+      "max_seed_endpoint_displacement_m": 0.0
+    },
+    "Full": {
+      "fold": "zara2",
+      "sha256": "d88b2d9d326896d6a38de9732f7c433dcb2b3fe102c4f75a4b99c07e131d5d9e",
+      "pairs": 4990,
+      "max_seed_endpoint_displacement_m": 0.0
+    }
+  },
+  "test_ddim_calls": {
+    "No-distillation": 4990,
+    "No-trajectory": 4990,
+    "Full": 0
+  },
+  "verified_window_seed_pairs_per_student": 4990,
+  "files": {
+    "PER_WINDOW.csv": "bdd63377380e78f0431a14e04d75fc68600b833bee7cb1bdefb1692c8fdf9690",
+    "PER_SEED.csv": "167065eb357b81dda1605d8ba05ab7c738595d361b0e00d122aa19eba87b35df",
+    "RESULTS.csv": "27918372f0a143e7a042e64f0a23fc1642e8b0f6fb41c949dbe319517f3f817e",
+    "PAIRED.csv": "066cf57a35526ff32722d91ed87ed6dfe5cece3b4081cfa873932d7368a97e61",
+    "PAIRED_PER_SEED.csv": "cfc27f254e492e2522d9862d58db10f8e4764adc5838dd88303cf09d97516f4a",
+    "LG_PER_SEED.csv": "49ad82f5429819a7be31cd266a57890dafa0b49b4659b07cd1128c5434543d67",
+    "LG_SUMMARY.csv": "8ad9b74c70e4a662a091f56782d3ff8595956c12532abf3bc89cbd9a225d1135",
+    "LG_PAIRED.csv": "8e9e277a29d080fc3ef14c20ec61a6fd744f70f102bbce9b41739195e8bfb8e7"
+  },
+  "decomposition": {
+    "max_J_minus_LG_abs_m": 5.551115123125783e-17,
+    "group_weight": "window-equal",
+    "marginal_minFDE_weight": "people; see main table"
+  }
+}

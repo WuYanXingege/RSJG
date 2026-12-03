@@ -1,0 +1,485 @@
+{
+  "No-distillation": {
+    "updates": 4680,
+    "completed_epochs": 24,
+    "train_seconds": 12356.18397522252,
+    "development_seconds": 1315.258997226134,
+    "train_ddim_calls": 4680,
+    "development_ddim_calls": 2752,
+    "selected_epoch": 16,
+    "selected_sha256": "d22c1d4806cae0ab20c82c189cd5fab26548fa2a3ec0a6abc3d6e6a14a4c0396",
+    "reused": false,
+    "GPU_memory": {
+      "device": "NVIDIA GeForce RTX 5070 Ti",
+      "trajectory_supervision": true,
+      "first_trajectory_backward": {
+        "unix": 1796233621.23331,
+        "index": 2753,
+        "people": 23,
+        "peak_allocated_bytes": 1506519552,
+        "peak_reserved_bytes": 2843738112,
+        "finite_loss": true,
+        "student_gradients_finite": true,
+        "student_gradients_nonzero": true,
+        "frozen_parameter_gradients_absent": true,
+        "trajectory_output_gradient_finite": true,
+        "trajectory_output_gradient_norm": 0.16415574758933105
+      },
+      "peak_allocated_bytes": 3853384704,
+      "peak_reserved_bytes": 6255804416,
+      "peak_scope": "worker CUDA cumulative peak including native preflight and development"
+    },
+    "test_export_wall_seconds": 1001.1611867500469,
+    "export_attempts": {
+      "attempts": [
+        {
+          "wall_seconds": 1001.18720046198,
+          "unix": 1796247101.8676987,
+          "completed_seal": true
+        }
+      ],
+      "total_export_attempt_wall_seconds": 1001.18720046198
+    },
+    "training_parity": {
+      "fold": "hotel",
+      "model": "No-distillation",
+      "completed_epochs": 24,
+      "native_history_sha256": "3260a75950f4d31b8fd706a01d528e1f53806ee84b0f07ce5afd72b382fdee2f",
+      "control_history_sha256": "870d0cf3cfca46e71cbaf3fa6471f8c912f5a47e5f8e825976d5b3549f2081b6",
+      "matched_fields": [
+        "epoch",
+        "windows",
+        "agents",
+        "multi_windows",
+        "update"
+      ],
+      "actual_training_DDIM": "native Full equal",
+      "training_ddim_calls": 4680
+    },
+    "retention": {
+      "ranking": "only prescribed dev evaluations, by maximum ratio, mean ratio, earlier epoch",
+      "ranked_epoch_count": 4,
+      "all_completed_epochs_retained": 24,
+      "entries": [
+        {
+          "epoch": 16,
+          "file": "epoch_016.pt",
+          "sha256": "d22c1d4806cae0ab20c82c189cd5fab26548fa2a3ec0a6abc3d6e6a14a4c0396",
+          "max_ratio": 0.9836788704499242,
+          "mean_ratio": 0.9075841623670009,
+          "ratios": {
+            "JADE": 0.9767216631497885,
+            "JFDE": 0.9836788704499242,
+            "minADE": 0.8851841829048881,
+            "minFDE": 0.784751932963403
+          },
+          "metrics": {
+            "minADE": 0.21443114416775272,
+            "minFDE": 0.35293869974882913,
+            "JADE": 0.3558795309834031,
+            "JFDE": 0.7112622185790273,
+            "scene_weighted_minADE": 0.21761987656747467,
+            "scene_weighted_minFDE": 0.3529307589910892,
+            "coordination_gap_ADE": 0.1382596544159284,
+            "coordination_gap_FDE": 0.35833145958793805,
+            "agent_count": 5203,
+            "scene_count": 688,
+            "sums": {
+              "agent_minADE": 1115.6852431048173,
+              "agent_minFDE": 1836.3400547931578,
+              "scene_JADE": 244.8451173165813,
+              "scene_JFDE": 489.34840638237074,
+              "scene_marginal_ADE": 149.72247507842258,
+              "scene_marginal_FDE": 242.81636218586937
+            }
+          }
+        },
+        {
+          "epoch": 12,
+          "file": "epoch_012.pt",
+          "sha256": "6bdc4ce4e42eb0d433e9d845b778c622afd297df866039a205c973dcd0cf043c",
+          "max_ratio": 0.985951649645271,
+          "mean_ratio": 0.8978022835768019,
+          "ratios": {
+            "JADE": 0.9784419913060991,
+            "JFDE": 0.985951649645271,
+            "minADE": 0.8669824960696582,
+            "minFDE": 0.7598329972861793
+          },
+          "metrics": {
+            "minADE": 0.21002188267253138,
+            "minFDE": 0.341731518998305,
+            "JADE": 0.3565063519094702,
+            "JFDE": 0.7129055821007865,
+            "scene_weighted_minADE": 0.21321544342614754,
+            "scene_weighted_minFDE": 0.3418668573214618,
+            "coordination_gap_ADE": 0.14329090848332268,
+            "coordination_gap_FDE": 0.37103872477932465,
+            "agent_count": 5203,
+            "scene_count": 688,
+            "sums": {
+              "agent_minADE": 1092.7438555451808,
+              "agent_minFDE": 1778.029093348181,
+              "scene_JADE": 245.27637011371553,
+              "scene_JFDE": 490.4790404853411,
+              "scene_marginal_ADE": 146.6922250771895,
+              "scene_marginal_FDE": 235.20439783716574
+            }
+          }
+        },
+        {
+          "epoch": 24,
+          "file": "epoch_024.pt",
+          "sha256": "a6cb9ca525b1f34677d63b7ca6882873be6714282ea2e3e0cf1eec56546ab577",
+          "max_ratio": 0.9874384226929716,
+          "mean_ratio": 0.8968201855640221,
+          "ratios": {
+            "JADE": 0.9815116350809298,
+            "JFDE": 0.9874384226929716,
+            "minADE": 0.8616021496404568,
+            "minFDE": 0.7567285348417305
+          },
+          "metrics": {
+            "minADE": 0.20871852246443728,
+            "minFDE": 0.3403353007890357,
+            "JADE": 0.3576248111677096,
+            "JFDE": 0.7139806133210335,
+            "scene_weighted_minADE": 0.21246817498467863,
+            "scene_weighted_minFDE": 0.3430061669929527,
+            "coordination_gap_ADE": 0.14515663618303098,
+            "coordination_gap_FDE": 0.37097444632808074,
+            "agent_count": 5203,
+            "scene_count": 688,
+            "sums": {
+              "agent_minADE": 1085.9624723824672,
+              "agent_minFDE": 1770.7645700053527,
+              "scene_JADE": 246.04587008338422,
+              "scene_JFDE": 491.218661964871,
+              "scene_marginal_ADE": 146.1781043894589,
+              "scene_marginal_FDE": 235.98824289115146
+            }
+          }
+        },
+        {
+          "epoch": 20,
+          "file": "epoch_020.pt",
+          "sha256": "76dd767072c17cbc6ba6dcb039541545a0fe4ea00da2e83295571bff1ca4e661",
+          "max_ratio": 0.9885792765383538,
+          "mean_ratio": 0.893321424220944,
+          "ratios": {
+            "JADE": 0.9825193086898713,
+            "JFDE": 0.9885792765383538,
+            "minADE": 0.8570838871774491,
+            "minFDE": 0.7451032244781018
+          },
+          "metrics": {
+            "minADE": 0.2076239974962962,
+            "minFDE": 0.3351068690368236,
+            "JADE": 0.3579919683885068,
+            "JFDE": 0.714805523016176,
+            "scene_weighted_minADE": 0.21091003841070763,
+            "scene_weighted_minFDE": 0.3381762724846255,
+            "coordination_gap_ADE": 0.14708192997779915,
+            "coordination_gap_FDE": 0.37662925053155044,
+            "agent_count": 5203,
+            "scene_count": 688,
+            "sums": {
+              "agent_minADE": 1080.2676589732291,
+              "agent_minFDE": 1743.5610395985932,
+              "scene_JADE": 246.29847425129265,
+              "scene_JFDE": 491.7861998351291,
+              "scene_marginal_ADE": 145.10610642656684,
+              "scene_marginal_FDE": 232.66527546942234
+            }
+          }
+        }
+      ]
+    },
+    "native_gradient_preflight": {
+      "passed": true,
+      "agents": 2,
+      "edges": 1,
+      "seed": 3201,
+      "native_atol": 1e-06,
+      "native_rtol": 1e-06,
+      "native_flow_max_abs_m": 0.0,
+      "native_head_max_abs_m": 0.0,
+      "native_bridge_max_abs_m": 9.5367431640625e-07,
+      "final_frame_max_abs_m": 0.0,
+      "agent_reorder_max_abs_m": 0.0,
+      "agent_reorder_path_max_abs_m": 0.0,
+      "agent_reorder_path_atol_m": 1e-05,
+      "agent_reorder_path_rtol": 1e-05,
+      "teacher_slot_permutation_ta_abs": 0.0,
+      "teacher_slot_permutation_tb_abs": 0.0,
+      "native_metric_max_abs_m": 0.0,
+      "first_eleven_loss": 0.42743125557899475,
+      "first_eleven_grad_l2": {
+        "queries": 0.0002233923296444118,
+        "personal.0.weight": 0.046243563294410706,
+        "personal.0.bias": 0.004092785995453596,
+        "personal.2.weight": 0.02323976531624794,
+        "personal.2.bias": 0.013286925852298737,
+        "edge.0.weight": 0.03214270621538162,
+        "edge.0.bias": 0.0038306843489408493,
+        "edge.2.weight": 0.021057559177279472,
+        "edge.2.bias": 0.01348080299794674,
+        "latent.0.weight": 0.05197608843445778,
+        "latent.0.bias": 0.03171614184975624,
+        "latent.2.weight": 0.03863845020532608,
+        "latent.2.bias": 0.10324400663375854
+      },
+      "training_updates": 0,
+      "ddim_calls": 3,
+      "frozen_state_verified": true,
+      "identity_sha256": "5eb4f4e1646800a6b5bf926d40534bdd9a263073595cb77e06c831649152e214",
+      "first_logical_batch": true,
+      "window_sha256": "140b539255f5d421bf684eea517ed85efcbd9633267f2d0c10c627ecc18c8f54",
+      "optimizer_updates": 0
+    }
+  },
+  "No-trajectory": {
+    "updates": 4680,
+    "completed_epochs": 24,
+    "train_seconds": 4852.598912488669,
+    "development_seconds": 1307.1311479122378,
+    "train_ddim_calls": 0,
+    "development_ddim_calls": 2752,
+    "selected_epoch": 24,
+    "selected_sha256": "31177e61c52cecd5991ff1d6fffa0b4d0c0adb6c4b0d48be6b8254d08129c12b",
+    "reused": false,
+    "GPU_memory": {
+      "device": "NVIDIA GeForce RTX 5070 Ti",
+      "trajectory_supervision": false,
+      "first_trajectory_backward": null,
+      "peak_allocated_bytes": 1298740736,
+      "peak_reserved_bytes": 2843738112,
+      "peak_scope": "worker CUDA cumulative peak including native preflight and development"
+    },
+    "test_export_wall_seconds": 1001.5948038809001,
+    "export_attempts": {
+      "attempts": [
+        {
+          "wall_seconds": 1001.6178884827532,
+          "unix": 1796248103.4988484,
+          "completed_seal": true
+        }
+      ],
+      "total_export_attempt_wall_seconds": 1001.6178884827532
+    },
+    "training_parity": {
+      "fold": "hotel",
+      "model": "No-trajectory",
+      "completed_epochs": 24,
+      "native_history_sha256": "3260a75950f4d31b8fd706a01d528e1f53806ee84b0f07ce5afd72b382fdee2f",
+      "control_history_sha256": "f13d904240edc4ca65b1c9eb21d2892e21b210f572f955674c28db83d6d18293",
+      "matched_fields": [
+        "epoch",
+        "windows",
+        "agents",
+        "multi_windows",
+        "update"
+      ],
+      "actual_training_DDIM": "zero",
+      "training_ddim_calls": 0
+    },
+    "retention": {
+      "ranking": "only prescribed dev evaluations, by maximum ratio, mean ratio, earlier epoch",
+      "ranked_epoch_count": 4,
+      "all_completed_epochs_retained": 24,
+      "entries": [
+        {
+          "epoch": 24,
+          "file": "epoch_024.pt",
+          "sha256": "31177e61c52cecd5991ff1d6fffa0b4d0c0adb6c4b0d48be6b8254d08129c12b",
+          "max_ratio": 0.9899528338769267,
+          "mean_ratio": 0.9012364468990977,
+          "ratios": {
+            "JADE": 0.9899528338769267,
+            "JFDE": 0.9893328837272547,
+            "minADE": 0.868486738984743,
+            "minFDE": 0.757173331007466
+          },
+          "metrics": {
+            "minADE": 0.21038627749071415,
+            "minFDE": 0.34053534589092554,
+            "JADE": 0.3607004569548312,
+            "JFDE": 0.715350428815433,
+            "scene_weighted_minADE": 0.21448768606154942,
+            "scene_weighted_minFDE": 0.33882792565977027,
+            "coordination_gap_ADE": 0.1462127708932818,
+            "coordination_gap_FDE": 0.3765225031556627,
+            "agent_count": 5203,
+            "scene_count": 688,
+            "sums": {
+              "agent_minADE": 1094.6398017841857,
+              "agent_minFDE": 1771.8054046704856,
+              "scene_JADE": 248.16191438492388,
+              "scene_JFDE": 492.16109502501786,
+              "scene_marginal_ADE": 147.567528010346,
+              "scene_marginal_FDE": 233.11361285392195
+            }
+          }
+        },
+        {
+          "epoch": 20,
+          "file": "epoch_020.pt",
+          "sha256": "f31bc69239c7ca1fc824113b85011347017c2b4ac6820c981b917fe8973359bb",
+          "max_ratio": 0.9931722406205792,
+          "mean_ratio": 0.9013204006753388,
+          "ratios": {
+            "JADE": 0.9889444056523905,
+            "JFDE": 0.9931722406205792,
+            "minADE": 0.8647554377105087,
+            "minFDE": 0.7584095187178767
+          },
+          "metrics": {
+            "minADE": 0.20948238967061894,
+            "minFDE": 0.34109131582847035,
+            "JADE": 0.36033302478134893,
+            "JFDE": 0.7181265273816385,
+            "scene_weighted_minADE": 0.21334294015866553,
+            "scene_weighted_minFDE": 0.3406873620223514,
+            "coordination_gap_ADE": 0.1469900846226834,
+            "coordination_gap_FDE": 0.3774391653592871,
+            "agent_count": 5203,
+            "scene_count": 688,
+            "sums": {
+              "agent_minADE": 1089.9368734562304,
+              "agent_minFDE": 1774.6981162555312,
+              "scene_JADE": 247.90912104956806,
+              "scene_JFDE": 494.0710508385673,
+              "scene_marginal_ADE": 146.77994282916188,
+              "scene_marginal_FDE": 234.39290507137775
+            }
+          }
+        },
+        {
+          "epoch": 12,
+          "file": "epoch_012.pt",
+          "sha256": "c7bde03acb755e8ebf1e9284987c8fc2b32085cc753b2ddbe80fb4d294036a5a",
+          "max_ratio": 0.9965201027807212,
+          "mean_ratio": 0.9020801085293934,
+          "ratios": {
+            "JADE": 0.993676778735966,
+            "JFDE": 0.9965201027807212,
+            "minADE": 0.8633619662918778,
+            "minFDE": 0.7547615863090085
+          },
+          "metrics": {
+            "minADE": 0.20914482865627557,
+            "minFDE": 0.3394506744141884,
+            "JADE": 0.3620573181772691,
+            "JFDE": 0.7205472440799958,
+            "scene_weighted_minADE": 0.21293931669923802,
+            "scene_weighted_minFDE": 0.33837523750641363,
+            "coordination_gap_ADE": 0.1491180014780311,
+            "coordination_gap_FDE": 0.3821720065735822,
+            "agent_count": 5203,
+            "scene_count": 688,
+            "sums": {
+              "agent_minADE": 1088.1805434986018,
+              "agent_minFDE": 1766.1618589770223,
+              "scene_JADE": 249.09543490596116,
+              "scene_JFDE": 495.7365039270371,
+              "scene_marginal_ADE": 146.50224988907576,
+              "scene_marginal_FDE": 232.80216340441257
+            }
+          }
+        },
+        {
+          "epoch": 16,
+          "file": "epoch_016.pt",
+          "sha256": "2f050653dd88c8470b55eb9ccf799b200ae56b961c79acacd6b7c820425500d3",
+          "max_ratio": 0.9966276956424854,
+          "mean_ratio": 0.9052675131447209,
+          "ratios": {
+            "JADE": 0.9907426267285742,
+            "JFDE": 0.9966276956424854,
+            "minADE": 0.8695799323087822,
+            "minFDE": 0.7641197978990416
+          },
+          "metrics": {
+            "minADE": 0.21065109773919735,
+            "minFDE": 0.3436594885525472,
+            "JADE": 0.3609882268694576,
+            "JFDE": 0.7206250405437205,
+            "scene_weighted_minADE": 0.2144217145694203,
+            "scene_weighted_minFDE": 0.34267098357397413,
+            "coordination_gap_ADE": 0.14656651230003728,
+            "coordination_gap_FDE": 0.3779540569697463,
+            "agent_count": 5203,
+            "scene_count": 688,
+            "sums": {
+              "agent_minADE": 1096.0176615370438,
+              "agent_minFDE": 1788.060318938903,
+              "scene_JADE": 248.35990008618683,
+              "scene_JFDE": 495.7900278940797,
+              "scene_marginal_ADE": 147.52213962376118,
+              "scene_marginal_FDE": 235.7576366988942
+            }
+          }
+        }
+      ]
+    },
+    "native_gradient_preflight": {
+      "passed": true,
+      "agents": 2,
+      "edges": 1,
+      "seed": 3201,
+      "native_atol": 1e-06,
+      "native_rtol": 1e-06,
+      "native_flow_max_abs_m": 0.0,
+      "native_head_max_abs_m": 0.0,
+      "native_bridge_max_abs_m": 9.5367431640625e-07,
+      "final_frame_max_abs_m": 0.0,
+      "agent_reorder_max_abs_m": 0.0,
+      "agent_reorder_path_max_abs_m": 0.0,
+      "agent_reorder_path_atol_m": 1e-05,
+      "agent_reorder_path_rtol": 1e-05,
+      "teacher_slot_permutation_ta_abs": 0.0,
+      "teacher_slot_permutation_tb_abs": 0.0,
+      "native_metric_max_abs_m": 0.0,
+      "first_eleven_loss": 0.42743125557899475,
+      "first_eleven_grad_l2": {
+        "queries": 0.0002233923296444118,
+        "personal.0.weight": 0.046243563294410706,
+        "personal.0.bias": 0.004092785995453596,
+        "personal.2.weight": 0.02323976531624794,
+        "personal.2.bias": 0.013286925852298737,
+        "edge.0.weight": 0.03214270621538162,
+        "edge.0.bias": 0.0038306843489408493,
+        "edge.2.weight": 0.021057559177279472,
+        "edge.2.bias": 0.01348080299794674,
+        "latent.0.weight": 0.05197608843445778,
+        "latent.0.bias": 0.03171614184975624,
+        "latent.2.weight": 0.03863845020532608,
+        "latent.2.bias": 0.10324400663375854
+      },
+      "training_updates": 0,
+      "ddim_calls": 3,
+      "frozen_state_verified": true,
+      "identity_sha256": "2505621f076880ce3b297dc96f24ab4da98dcf60dc924519169eaf84917f55ed",
+      "first_logical_batch": true,
+      "window_sha256": "140b539255f5d421bf684eea517ed85efcbd9633267f2d0c10c627ecc18c8f54",
+      "optimizer_updates": 0
+    }
+  },
+  "Full": {
+    "updates": 4680,
+    "completed_epochs": 24,
+    "train_seconds": 11939.685613084817,
+    "development_seconds": 1279.3272970288526,
+    "train_ddim_calls": 4680,
+    "development_ddim_calls": 2752,
+    "selected_epoch": 24,
+    "selected_sha256": "43be503d852c9d713f464810f0cc9263e08d1b5d0310a5f9b99ff28872deb87a",
+    "reused": true
+  },
+  "new_training_runs": 2,
+  "new_test_DDIM_calls": {
+    "No-distillation": 2225,
+    "No-trajectory": 2225,
+    "Full": 0
+  }
+}
